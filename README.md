@@ -1,0 +1,49 @@
+# AI on the House • Design review 01
+
+The supplied GitHub repository had no branches, commits, files or deployment configuration when cloned. Work stays on the local design/scout-preview branch until review. No production services are connected.
+
+## Try the preview
+
+Use Node 22.12+ and run `npm ci`, then `npm run dev`. Open the local address Vite prints. For the browser checks, run `npm run build`, serve dist on port 3000 and run `npm test` with Chromium installed at /usr/bin/chromium.
+
+- Search for “Python” or “free AI courses with certificates for beginners”. Filter by provider. Open a title to see evidence. Click an official link to enrol externally.
+- Select up to four courses. Compare requirements side by side. Save courses and change progress under My learning. Refresh to check persistence.
+- Use Owner demo in the footer. Hide a listing or edit the design. Preview a draft, apply locally and restore the previous design. A hidden course can still be opened from an existing saved list or direct link. No access control is implied.
+- Data stays in localStorage under scoutV1. Use sample data only. Clearing site data resets this demo. The five records all offer a free credential. The certificate view therefore has the same inventory. Week counts refer to syllabus units, not workload. Level is editorial. The search uses keywords and a small number of intent rules. It cannot infer arbitrary phrases.
+
+## Design decision log • 24 December 2026
+
+1. The reference portfolio lets a character follow the pointer. Scout uses independent CSS head, arm and eye movements over an original clay Earth illustration. This avoids WebGL startup cost. Earth gently turns in the picture plane. True spherical rotation and touch-specific reactions remain open for review.
+2. Paper Cream #FFF8E7 and Midnight Ink #29283B anchor the dot grid. Lilac #DCD2F5 signals primary actions, Peach #F7CDBB highlights text, Sage #C8DEC7 marks free credentials. Blue #C9E1F5 and Butter #F6E5A3 group cards. Warm Ivory #F5EFE6 is reserved for secondary surfaces. Kalam headlines, Patrick Hand body and Caveat notes are served locally. The mobile layout stacks search before illustration. Reduced motion follows the device setting.
+3. A static Vite build keeps design review independent of accounts and paid services. The catalogue is synchronous. Animated results appear immediately, without simulating a network crawl. No live provider checks, remote analytics or enrolment claims.
+4. Approval remains pending. Record requested changes here, update the affected specification, test the revised preview and seek explicit approval before production work or deployment.
+
+## Proposed application after approval
+
+Move the preview into Next.js App Router with React, TypeScript, CSS tokens and accessible server-rendered course pages. Keep Scout lightweight. Add Motion or a 3D renderer only if user testing warrants the download. Prefer Vercel with Netlify as a fallback. Keep migrations and scheduled workers independent of the hosting provider. Use separate development, staging and production credentials.
+
+Public navigation covers Home, Explore, Free Certificates, Roadmaps, Compare and My Learning. Add newly discovered and expiring views, provider pages, about, feedback, submission, privacy and terms. Use canonical links, metadata, a sitemap and structured data only for evidenced facts. The personal area adds goals, notes, history, certificate storage and export/deletion. The private owner area adds moderation, sources, jobs, revisions and audit history. Publish settings by promoting validated drafts in one transaction. Retain previous asset versions for rollback.
+
+### PostgreSQL and security
+
+- providers and provider_sources hold domains, method, permission evidence, request budget and check cadence. courses reference providers with unique provider/external ID and canonical URL constraints. Store title, original summary, official and enrolment URLs, syllabus, duration units, prerequisites, format, languages and lifecycle dates. Join skills, categories and roadmap steps by ID.
+- offers store fees, currencies, access conditions, region, deadline and availability. credentials distinguish completion certificates, badges, attendance, professional certification and accreditation. Keep assessment, eligibility, evidence URL, timestamp and reviewer per verification. Distinguish free learning with paid credentials, no certificate, conditional, limited-time, trial, fully free and unknown. Default to confirmed current free access. Never infer free credentials from free content.
+- Use PostgreSQL full-text indexes, aliases and structured filters before considering optional semantic ranking. Do not treat unknown duration as zero. Index expiry and last check separately.
+- Supabase Auth and row-level security restrict saved_courses, progress, notes and certificate_files by user ID. Private storage uses short-lived signed URLs, file validation, scanning and quotas. Public reads see published records only. Check owner roles server-side with MFA, log mutations and keep service keys off clients. Sanitize content, validate outbound hosts, throttle submissions and validate palette contrast before publishing.
+- Keep submissions, design_revisions, job_runs, source_errors and audit_events separate. Back up and test recovery before launch.
+
+### Source review and automation
+
+Reviewed public pages on 24 December 2026. Evidence links accompany each record in data.js. [CS50 AI](https://cs50.harvard.edu/ai/certificate/), [Python](https://cs50.harvard.edu/python/certificate/), [SQL](https://cs50.harvard.edu/sql/certificate/) and [R](https://cs50.harvard.edu/r/certificate/) specify a free CS50 certificate subject to assessment. The paid edX verified option is separate. [Hugging Face](https://huggingface.co/learn/agents-course/unit0/introduction) describes free access and certification. Course completion and credential issuance were not tested.
+
+Keep CS50 manual pending permission. Its robots endpoint returned 404. [Hugging Face robots](https://huggingface.co/robots.txt) permits crawling but does not establish reuse rights. Evaluate the [GitHub Contents API](https://docs.github.com/en/rest/repos/contents) for licensed course repositories, respecting API limits and each repository licence. Prefer authorised catalogues, feeds, partner APIs and manual submissions. Review terms per source before enabling any adapter. No gated pages or copied lessons.
+
+Run an idempotent daily GitHub Actions job with a manual owner trigger and a concurrency lock. Fetch only enabled sources with timeouts, conditional requests and bounded retries. Normalise URLs, deduplicate by external ID then canonical URL, and queue fuzzy matches for review. Compare evidence against prior versions. Quarantine changed prices, missing credentials, expired offers and stale claims. On request failure preserve prior evidence, mark freshness and alert the owner. Publish only validated changes. Record counts, errors and next run. Test these cases with fixtures before activation.
+
+### Monthly budget in USD
+
+The static preview uses no paid APIs. A qualifying small noncommercial pilot could start at $0 within hosting, database and job allowances. [Vercel Pro](https://vercel.com/pricing) starts around $20 for one seat and [Supabase Pro](https://supabase.com/pricing) around $25 for one small project, roughly $45 combined before tax, domain, mail, extra compute, storage, bandwidth, backups and job overages. Check eligibility and [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) at launch. Set spending alerts and cap job size. Use no paid AI by default.
+
+### Release gate
+
+Before launch, test permissions across users, failed imports, duplicate merges, repricing, missing evidence, expiry, file isolation, keyboard and screen reader access, mobile browsers, backups and rollback. Prepare migrations, maintenance instructions, environment template, test report and deployment documentation only after design approval. Deployment and production pushes require separate explicit permission.
