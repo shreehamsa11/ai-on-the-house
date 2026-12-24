@@ -25,7 +25,7 @@ import {
   Heart,
 } from "lucide";
 import { courses as all, defaults } from "./data";
-import { scene } from "./scene";
+import { scene, startTips } from "./scene";
 const icons = {
   Search,
   ArrowRight,
@@ -213,6 +213,7 @@ function render() {
       ? "Found some!"
       : "Try again?";
   globe();
+  startTips();
   flash = false;
 }
 let timer;

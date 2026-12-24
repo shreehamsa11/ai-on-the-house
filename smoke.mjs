@@ -8,6 +8,20 @@ const p = await b.newPage({ viewport: { width: 1440, height: 950 } });
 p.on("pageerror", console.log);
 await p.goto("http://127.0.0.1:3000");
 await p.evaluate(() => document.fonts.ready);
+await p.waitForSelector(".hero .note:not(:empty)");
+await p.mouse.move(10, 200);
+assert(
+  await p.evaluate(
+    () =>
+      Number(document.querySelector(".head").style.getPropertyValue("--x")) < 0,
+  ),
+);
+const first = await p.innerText(".hero .note");
+await p.waitForFunction(
+  (s) => document.querySelector(".hero .note").textContent !== s,
+  first,
+  { timeout: 9000 },
+);
 await p.screenshot({ path: "/tmp/s.png" });
 p.setDefaultTimeout(3000);
 const go = async (r) => {
@@ -49,6 +63,14 @@ for (let width of [390, 768, 1280]) {
     "certificates",
   ]) {
     await go(r);
+    if (r === "home" && width <= 850)
+      assert(
+        await p.evaluate(
+          () =>
+            document.querySelector(".scene").getBoundingClientRect().top >
+            document.querySelector("#search").getBoundingClientRect().bottom,
+        ),
+      );
     if (width === 390 && r === "home")
       await p.screenshot({ path: "/tmp/mobile.png" });
     assert(

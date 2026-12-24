@@ -1,4 +1,4 @@
-export const scene = `<div class="scene" role="img" aria-label="Scout hovering at the centre of Earth">
+export const scene = `<div class="scene" role="group" aria-label="Scout hovering at the centre of Earth">
 <canvas class="planet"></canvas><div class="air"></div>
 <svg class="path" viewBox="0 0 500 500"><path d="M190 180 Q300 -50 405 210 T240 380 L180 230 Z"/></svg>
 <svg class="scout" viewBox="0 0 400 425">
@@ -42,3 +42,66 @@ document.addEventListener("pointermove", (e) => {
   head.style.setProperty("--x", limit(e.clientX - r.x - r.width / 2));
   head.style.setProperty("--y", limit(e.clientY - r.y - r.height / 2));
 });
+
+const hints = [
+  "Hi, I’m Scout! What shall we learn?",
+  "Try searching for “Python”.",
+  "New to AI? Try “beginner”.",
+  "Compare up to four courses!",
+  "Save a course to track your progress.",
+  "Check the certificate requirements!",
+];
+let timer;
+export function startTips() {
+  clearInterval(timer);
+  const bubble = document.querySelector(".hero .note");
+  if (!bubble) return;
+  const input = document.querySelector(".hero input");
+  let index = 0;
+  const paused = () =>
+    document.body.classList.contains("still") ||
+    matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function say(message) {
+    bubble.textContent = message;
+    if (!paused())
+      bubble.animate(
+        [
+          { opacity: 0.6, translate: "0 4px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 240 },
+      );
+  }
+  function restart(message) {
+    clearInterval(timer);
+    say(message);
+    timer = setInterval(() => {
+      if (!paused() && !document.hidden) say(hints[++index % hints.length]);
+    }, 5500);
+  }
+  restart(hints[0]);
+  input.addEventListener("focus", () => restart("Try a topic or a provider."));
+  input.addEventListener("input", () => {
+    const value = input.value.trim().toLowerCase();
+    const tip = !value
+      ? "Try a topic or a provider."
+      : value.includes("python")
+        ? "Python is great for building AI!"
+        : value.includes("agent")
+          ? "Try the Hugging Face course!"
+          : value.includes("cert")
+            ? "Check what you need to pass!"
+            : "Ready? Hit the arrow to search!";
+    if (bubble.textContent !== tip) restart(tip);
+  });
+  for (const link of document.querySelectorAll(".hero .ctas a")) {
+    const suggest = () =>
+      restart(
+        link.hash === "#certificates"
+          ? "See how to earn a free certificate!"
+          : "Filter by level, topic or provider!",
+      );
+    link.addEventListener("pointerenter", suggest);
+    link.addEventListener("focus", suggest);
+  }
+}

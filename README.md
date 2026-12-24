@@ -51,3 +51,7 @@ Before launch, test permissions across users, failed imports, duplicate merges, 
 ## Design review 02 • Scout and Earth
 
 Supersedes the clay globe in decision 1. A floating white robot with teal trim, orange details and cyan LED eyes stays centred on a spherical Earth. Desktop uses a cropped 76vw globe with search at left. At 850px and below the full globe spans 78vw above the controls. No satellite. Canvas projects [surface and cloud maps from Three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) with separate rotation speeds. Confirm texture redistribution terms before public deployment. Reduced motion keeps the globe stationary. The star field and articulated SVG mascot are local assets. Approval pending.
+
+## Design review 03 • Search first on mobile
+
+Up to 850px, show the search field, Earth with Scout, then the two course links. Keep the desktop composition. Scout cycles through short written tips every 5.5 seconds and reacts to search text, focus and course link hover. Tips use local rules and never send search text to an external service. Reduced motion stops automatic cycling and pointer tracking.

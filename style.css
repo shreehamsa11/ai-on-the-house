@@ -798,7 +798,7 @@ main {
   }
   .hero .scene {
     position: relative;
-    order: -1;
+    order: 1;
     top: auto;
     left: auto;
     transform: none;
@@ -822,5 +822,57 @@ main {
   }
   .scout {
     width: 46%;
+  }
+}
+.hero .note {
+  top: auto;
+  bottom: calc(50% + min(19cqw, 27svh) + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 46cqw;
+  padding: 9px 19px;
+  border-radius: 21px;
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    clamp(18px, 1.56vw, 24px)/1.15 "Patrick Hand",
+    sans-serif;
+  filter: drop-shadow(0 4px 6px #01061d55);
+}
+.hero .note:after {
+  content: "";
+  position: absolute;
+  left: 47%;
+  top: 98%;
+  width: 18px;
+  height: 14px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 45% 100%);
+}
+@media (max-width: 850px) {
+  .hero.wrap {
+    gap: 0;
+    text-align: center;
+  }
+  .hero .intro {
+    display: contents;
+  }
+  .hero .intro > p,
+  .hero #search,
+  .hero .ctas {
+    width: 90%;
+  }
+  .hero .scene {
+    margin: 32px auto 0;
+  }
+  .hero .ctas {
+    order: 2;
+  }
+  .hero .note {
+    bottom: 77%;
+    max-width: 100%;
+    font-size: clamp(16px, 4vw, 21px);
+    padding: 8px 12px;
   }
 }
