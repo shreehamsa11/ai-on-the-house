@@ -64,3 +64,9 @@ The repository root contains a standalone Vite app. Use Node 22.12 or later in t
 - Vercel — Import the GitHub repository, use the root directory and Node 22.x. vercel.json selects Vite and sets the install command, build command and output directory.
 - Review the deployment audience before publishing. For a private review, configure access protection before linking a branch. For production, choose an approved release branch. The current design/scout-preview branch contains a demonstration.
 - These deployments are independent of ChatGPT Sites. Hosting changes do not transfer browser-local progress or activate course discovery. Editing data.js and rebuilding updates this static catalogue. There is no daily refresh.
+
+## Design review 04 • Functional parity
+
+Both targets remain in design review. Use one source tree and build for Sites and for a future Netlify or Vercel deployment. Run `npm run build` then `node parity.mjs /path/to/sites/dist` with the exported Sites static directory. This runs the same Chromium checks on separate local origins and checks the hosting configuration. It does not validate provider accounts, live routing or production services.
+
+Production acceptance requires search, comparison, roadmaps, authenticated personal dashboards, progress, private certificate storage, protected owner editing, verified daily discovery and data export/deletion on both hosts. Use a common hosted backend and one scheduled ingestion job, with both frontend origins allowed. Verify a saved course and an owner change across hosts and check cross-user access denial before release. Browser storage is currently isolated per origin. Production implementation and public launch remain subject to separate approvals.

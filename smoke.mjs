@@ -1,12 +1,14 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+const base = process.env.TEST_ORIGIN || "http://127.0.0.1:3000";
+const errors = [];
 const b = await chromium.launch({
   executablePath: "/usr/bin/chromium",
   args: ["--no-sandbox"],
 });
 const p = await b.newPage({ viewport: { width: 1440, height: 950 } });
-p.on("pageerror", console.log);
-await p.goto("http://127.0.0.1:3000");
+p.on("pageerror", (e) => errors.push(e.message));
+await p.goto(base);
 await p.evaluate(() => document.fonts.ready);
 await p.waitForSelector(".hero .note:not(:empty)");
 await p.mouse.move(10, 200);
@@ -25,7 +27,7 @@ await p.waitForFunction(
 await p.screenshot({ path: "/tmp/s.png" });
 p.setDefaultTimeout(3000);
 const go = async (r) => {
-  await p.goto("http://127.0.0.1:3000/#" + r);
+  await p.goto(base + "/#" + r);
   await p.waitForTimeout(100);
 };
 const click = (s) => p.locator(s).first().click();
@@ -84,5 +86,6 @@ for (let width of [390, 768, 1280]) {
 await go("explore");
 await p.selectOption("[name=provider]", "Hugging Face");
 assert.equal(await p.locator("article").count(), 1);
-console.log("passed");
+assert.deepEqual(errors, []);
+console.log("passed", base);
 await b.close();
