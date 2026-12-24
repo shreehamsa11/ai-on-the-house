@@ -46,6 +46,7 @@ document.addEventListener("pointermove", (e) => {
 const hints = [
   "Hi, I’m Scout! What shall we learn?",
   "Try searching for “Python”.",
+  "Try searching for “prompt writing”!",
   "New to AI? Try “beginner”.",
   "Compare up to four courses!",
   "Save a course to track your progress.",

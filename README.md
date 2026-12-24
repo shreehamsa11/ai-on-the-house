@@ -9,7 +9,7 @@ Use Node 22.12+ and run `npm ci`, then `npm run dev`. Open the local address Vit
 - Search for “Python” or “free AI courses with certificates for beginners”. Filter by provider. Open a title to see evidence. Click an official link to enrol externally.
 - Select up to four courses. Compare requirements side by side. Save courses and change progress under My learning. Refresh to check persistence.
 - Use Owner demo in the footer. Hide a listing or edit the design. Preview a draft, apply locally and restore the previous design. A hidden course can still be opened from an existing saved list or direct link. No access control is implied.
-- Data stays in localStorage under scoutV1. Use sample data only. Clearing site data resets this demo. The five records all offer a free credential. The certificate view therefore has the same inventory. Week counts refer to syllabus units, not workload. Level is editorial. The search uses keywords and a small number of intent rules. It cannot infer arbitrary phrases.
+- Data stays in localStorage under scoutV1. Use sample data only. Clearing site data resets this demo. The certificate view includes only records with an evidenced free credential. Week counts refer to syllabus units, not workload. Level is editorial. The search uses keywords and a small number of intent rules. It cannot infer arbitrary phrases.
 
 ## Design decision log • 24 December 2026
 
@@ -70,3 +70,7 @@ The repository root contains a standalone Vite app. Use Node 22.12 or later in t
 Both targets remain in design review. Use one source tree and build for Sites and for a future Netlify or Vercel deployment. Run `npm run build` then `node parity.mjs /path/to/sites/dist` with the exported Sites static directory. This runs the same Chromium checks on separate local origins and checks the hosting configuration. It does not validate provider accounts, live routing or production services.
 
 Production acceptance requires search, comparison, roadmaps, authenticated personal dashboards, progress, private certificate storage, protected owner editing, verified daily discovery and data export/deletion on both hosts. Use a common hosted backend and one scheduled ingestion job, with both frontend origins allowed. Verify a saved course and an owner change across hosts and check cross-user access denial before release. Browser storage is currently isolated per origin. Production implementation and public launch remain subject to separate approvals.
+
+## Design review 05 • AI support skills
+
+The catalogue now includes four Microsoft Generative AI for Beginners lessons, a Learn Prompting guide and an OpenAI Academy resource. Follow the prompt writing roadmap from model basics to responsible use. Official links live in data.js. Free reading does not establish free credentials or free API use. The original five records remain the only entries in the free certificate view.

@@ -1,3 +1,4 @@
+import { promptPath } from "./data";
 import { globe } from "./globe";
 import "@fontsource/kalam/latin-700.css";
 import "@fontsource/patrick-hand/latin-400.css";
@@ -81,7 +82,7 @@ function actions(c) {
   return `<div class="row">${button("save:" + c.id, I("bookmark") + (c.id in state.saved ? "Saved" : "Save"), c.id in state.saved ? "selected" : "")}${button("compare:" + c.id, I("scale") + (state.compare.includes(c.id) ? "Remove" : "Compare"))}</div>`;
 }
 function card(c) {
-  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c)]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>100% Free</small></div><h3>${link(c.id, c.title)}</h3>${c.topic} · ${c.level} · ${c.duration}<p>${I("award")} ${c.cert}<br><small>Checked 24 Dec 2026</small></p>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
+  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c) % 5]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>${c.freeCertificate ? "100% Free" : "Free reading"}</small></div><h3>${link(c.id, c.title)}</h3>${c.format ? c.format + " · " : ""}${c.topic} · ${c.level} · ${c.duration}<p>${I("award")} ${c.cert}<br><small>Checked 24 Dec 2026</small></p>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
 }
 const grid = (list) =>
   list.length
@@ -89,11 +90,14 @@ const grid = (list) =>
     : `<p>No courses match yet. ${button("clear", "Clear filters", "btn")}</p>`;
 function home(d) {
   let list = visible().sort(
-    (a, b) => Number(b === all[d.feature]) - Number(a === all[d.feature]),
+    (a, b) =>
+      10 * (Number(b === all[d.feature]) - Number(a === all[d.feature])) +
+      Number(b.id === "prompts") -
+      Number(a.id === "prompts"),
   );
   return `<section class="hero wrap"><div class="intro"><span class="tape">${I("sparkles")} AI skills. Zero bills.</span><h1>${esc(d.headline)}<br><em>${esc(d.second)}</em></h1><p>Meet Scout, your friendly little robot on a mission to find the internet’s best free AI courses.</p>${search()}<div class="row ctas">${link("explore", esc(d.cta) + " " + I("arrow-right"), "btn primary")}${link("certificates", I("award") + " Show me free certificates", "btn")}</div></div>${scene}</section>
 ${d.show ? `<section class="shelf"><div class="wrap"><div class="row split"><h2>${I("sparkles")} Scout’s picks</h2>${link("explore", "View all courses " + I("arrow-right"))}</div>${grid(list.slice(0, 3))}</div></section>` : ""}
-<section class="wrap page"><h2>The internet’s free AI classroom</h2><p>${list.length} courses with free certificates · ${new Set(list.map((c) => c.provider)).size} providers · Manually checked preview</p><div class="row">${[...new Set(list.map((c) => c.topic))].map((t) => button("topic:" + t, t, "btn")).join("")}</div><h3>How it works</h3><p>Explore the catalogue, compare up to four courses and save a shortlist. Enrol with the provider, then track your progress here.</p>${link("roadmaps", "See learning roadmaps →", "btn")}<details><summary>Are certificates really free?</summary>Each listing links to provider evidence. Completion requirements apply. Paid upgrades are optional.</details><details><summary>Where does Scout search?</summary>Scout searches the five hand-checked records in this preview. Provider terms may change.</details></section>`;
+<section class="wrap page"><h2>The internet’s free AI classroom</h2><p>${list.length} learning options · ${list.filter((c) => c.freeCertificate).length} with free certificates · ${new Set(list.map((c) => c.provider)).size} providers · Manually checked preview</p><div class="row">${[...new Set(list.map((c) => c.topic))].map((t) => button("topic:" + t, t, "btn")).join("")}</div><h3>How it works</h3><p>Explore the catalogue, compare up to four courses and save a shortlist. Enrol with the provider, then track your progress here.</p>${link("roadmaps", "See learning roadmaps →", "btn")}<details><summary>Are certificates really free?</summary>Only the Free certificates page lists exclusively verified free credentials. Completion requirements apply. Paid upgrades are optional.</details><details><summary>Where does Scout search?</summary>Scout searches the hand-checked catalogue in this preview. Provider terms may change.</details></section>`;
 }
 function select(key, label, values) {
   return `<label>${label}<select name="${key}">${values.map((v) => `<option ${filters[key] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
@@ -113,8 +117,25 @@ function results() {
   let limit = q.match(/under (five|\d+) (hour|week)/i);
   let list = visible().filter(
     (c) =>
+      (c.freeCertificate ||
+        (route() !== "certificates" &&
+          !/\b(certificates?|certification)\b/i.test(q))) &&
       words.every((w) =>
-        [c.title, c.summary, c.provider, c.topic, c.level, c.cert]
+        [
+          c.title,
+          c.summary,
+          c.provider,
+          c.topic,
+          c.level,
+          c.format,
+          c.cert,
+          promptPath.includes(c.id)
+            ? "generative AI large language models LLM"
+            : "",
+          ["writing", "prompts", "advanced", "guide"].includes(c.id)
+            ? "prompt engineering prompt writing prompting prompts write better prompts"
+            : "",
+        ]
           .join(" ")
           .toLowerCase()
           .includes(w),
@@ -134,13 +155,30 @@ function results() {
     list.sort((a, b) => (a.weeks || 99) - (b.weeks || 99));
   if (filters.sort === "Title")
     list.sort((a, b) => a.title.localeCompare(b.title));
-  return `<p role="status">${list.length} results in the preview catalogue · All include a free certificate</p>${grid(list)}`;
+  return `<p role="status">${list.length} results in the preview catalogue · ${list.filter((c) => c.freeCertificate).length} with free certificates</p>${grid(list)}`;
 }
 function explore(r) {
-  return `${flash ? '<div class="mini scan">' + scene + "</div>" : ""}<h2>${r === "certificates" ? "Free certificates" : "Explore courses"}</h2>${search()}<form class="row" id="filters">${["provider", "level", "topic"].map((k) => select(k, k, ["All", ...new Set(visible().map((c) => c[k]))])).join("")}${select("duration", "Duration", ["All", "Up to 7 weeks"])}${select("sort", "Sort", ["Relevance", "Shortest", "Title"])}${button("clear", "Reset", "btn")}</form><div id="results">${results()}</div>`;
+  return `${flash ? '<div class="mini scan">' + scene + "</div>" : ""}<h2>${r === "certificates" ? "Free certificates" : "Explore courses"}</h2>${search()}<form class="row" id="filters">${[
+    "provider",
+    "level",
+    "topic",
+  ]
+    .map((k) =>
+      select(k, k, [
+        "All",
+        ...new Set(
+          visible()
+            .filter((c) => r !== "certificates" || c.freeCertificate)
+            .map((c) => c[k]),
+        ),
+      ]),
+    )
+    .join(
+      "",
+    )}${select("duration", "Duration", ["All", "Up to 7 weeks"])}${select("sort", "Sort", ["Relevance", "Shortest", "Title"])}${button("clear", "Reset", "btn")}</form><div id="results">${results()}</div>`;
 }
 function detail(c) {
-  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.topic} · ${c.level} · ${c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · 100% Free</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">Certificate evidence ↗</a> · Checked 24 Dec 2026</p><p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
+  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level} · ${c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked 24 Dec 2026</p><p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
 }
 function compare() {
   return `<h2>Compare courses</h2>Pick up to four courses.<div class="options">${visible()
@@ -183,7 +221,7 @@ function learning() {
 const completed = () =>
   Object.values(state.saved).filter((v) => v === 100).length;
 function owner() {
-  return `<h2>Owner dashboard</h2><p>Local demo · No authentication or live jobs. Changes affect this browser only.</p><div class="row">${link("editor", I("settings") + " Visual editor", "btn primary")}${state.previous ? button("undo", "Restore previous design", "btn") : ""}</div><h3>${visible().length} visible courses · 2 sources</h3>${all.map((c) => `<div class="row split line">${link(c.id, c.title)}${button("hide:" + c.id, state.hidden.includes(c.id) ? "Show" : "Hide", "btn")}</div>`).join("")}<h3>Source review</h3>Harvard CS50 and Hugging Face · Manual checks only. Daily automation awaits approval.</p>`;
+  return `<h2>Owner dashboard</h2><p>Local demo · No authentication or live jobs. Changes affect this browser only.</p><div class="row">${link("editor", I("settings") + " Visual editor", "btn primary")}${state.previous ? button("undo", "Restore previous design", "btn") : ""}</div><h3>${visible().length} visible courses · ${new Set(all.map((c) => c.provider)).size} sources</h3>${all.map((c) => `<div class="row split line">${link(c.id, c.title)}${button("hide:" + c.id, state.hidden.includes(c.id) ? "Show" : "Hide", "btn")}</div>`).join("")}<h3>Source review</h3>${[...new Set(all.map((c) => c.provider))].join(", ")} · Manual checks only. Daily automation awaits approval.</p>`;
 }
 function editor() {
   draft ??= { ...state.design };
@@ -205,7 +243,7 @@ function render() {
     if (String(defaults[k]).startsWith("#") || k === "font")
       document.body.style.setProperty("--" + k, d[k]);
   document.body.className = (d.motion ? "" : "still ") + (flash ? "found" : "");
-  root.innerHTML = `${r === "draft" ? `<aside>Draft only ${link("editor", "Keep editing", "btn")} ${button("apply", "Apply locally", "btn")}</aside>` : ""}${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home", "draft"].includes(r) ? home(d) : `<section class="wrap page">${by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "owner" ? owner() : r === "editor" ? editor() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Preview only ${link("owner", I("settings") + " Owner demo")}</footer><div role="status" id="toast"></div>`;
+  root.innerHTML = `${r === "draft" ? `<aside>Draft only ${link("editor", "Keep editing", "btn")} ${button("apply", "Apply locally", "btn")}</aside>` : ""}${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home", "draft"].includes(r) ? home(d) : `<section class="wrap page">${by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "owner" ? owner() : r === "editor" ? editor() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>Prompt writing &amp; engineering</h3><p>Start with how language models work, write your first prompt, then test and review the results.</p>${grid(promptPath.map(by).filter((c) => visible().includes(c)))}<h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Preview only ${link("owner", I("settings") + " Owner demo")}</footer><div role="status" id="toast"></div>`;
   createIcons({ icons });
   const note = document.querySelector(".mini .note");
   if (note)

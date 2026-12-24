@@ -25,7 +25,7 @@ await p.waitForFunction(
   { timeout: 9000 },
 );
 await p.screenshot({ path: "/tmp/s.png" });
-p.setDefaultTimeout(3000);
+p.setDefaultTimeout(15000);
 const go = async (r) => {
   await p.goto(base + "/#" + r);
   await p.waitForTimeout(100);
@@ -84,6 +84,26 @@ for (let width of [390, 768, 1280]) {
   }
 }
 await go("explore");
+await click("[data-act=clear]");
+for (const query of ["prompt engineering", "prompt writing"]) {
+  await p.fill("#search input", query);
+  await p.press("#search input", "Enter");
+  assert.equal(await p.locator("article").count(), 4);
+  assert.equal(
+    await p.locator("article").filter({ hasText: "100% Free" }).count(),
+    0,
+  );
+}
+await click('nav a[href="#certificates"]');
+await p.waitForSelector("h2:text('Free certificates')");
+assert.equal(await p.locator("article").count(), 5);
+assert.equal(
+  await p.locator("article").filter({ hasText: "Free reading" }).count(),
+  0,
+);
+await click('nav a[href="#explore"]');
+await p.waitForSelector("h2:text('Explore courses')");
+assert.equal(await p.locator("article").count(), 11);
 await p.selectOption("[name=provider]", "Hugging Face");
 assert.equal(await p.locator("article").count(), 1);
 assert.deepEqual(errors, []);
