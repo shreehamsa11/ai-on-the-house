@@ -55,3 +55,12 @@ Supersedes the clay globe in decision 1. A floating white robot with teal trim, 
 ## Design review 03 • Search first on mobile
 
 Up to 850px, show the search field, Earth with Scout, then the two course links. Keep the desktop composition. Scout cycles through short written tips every 5.5 seconds and reacts to search text, focus and course link hover. Tips use local rules and never send search text to an external service. Reduced motion stops automatic cycling and pointer tracking.
+
+## Hosting the current preview on Netlify or Vercel
+
+The repository root contains a standalone Vite app. Use Node 22.12 or later in the 22.x series. Run `npm ci` followed by `npm run build`. The complete static site is in `dist/`. Hash routes such as /#explore require no server rewrites. No API keys or Sites credentials are needed.
+
+- Netlify — Import the GitHub repository, select the intended branch and leave the base directory at the repository root. netlify.toml supplies the build command and publish directory.
+- Vercel — Import the GitHub repository, use the root directory and Node 22.x. vercel.json selects Vite and sets the install command, build command and output directory.
+- Review the deployment audience before publishing. For a private review, configure access protection before linking a branch. For production, choose an approved release branch. The current design/scout-preview branch contains a demonstration.
+- These deployments are independent of ChatGPT Sites. Hosting changes do not transfer browser-local progress or activate course discovery. Editing data.js and rebuilding updates this static catalogue. There is no daily refresh.
