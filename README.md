@@ -47,3 +47,7 @@ The static preview uses no paid APIs. A qualifying small noncommercial pilot cou
 ### Release gate
 
 Before launch, test permissions across users, failed imports, duplicate merges, repricing, missing evidence, expiry, file isolation, keyboard and screen reader access, mobile browsers, backups and rollback. Prepare migrations, maintenance instructions, environment template, test report and deployment documentation only after design approval. Deployment and production pushes require separate explicit permission.
+
+## Design review 02 • Scout and Earth
+
+Supersedes the clay globe in decision 1. A floating white robot with teal trim, orange details and cyan LED eyes stays centred on a spherical Earth. Desktop uses a cropped 76vw globe with search at left. At 850px and below the full globe spans 78vw above the controls. No satellite. Canvas projects [surface and cloud maps from Three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) with separate rotation speeds. Confirm texture redistribution terms before public deployment. Reduced motion keeps the globe stationary. The star field and articulated SVG mascot are local assets. Approval pending.

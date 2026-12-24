@@ -1,3 +1,4 @@
+import { globe } from "./globe";
 import "@fontsource/kalam/latin-700.css";
 import "@fontsource/patrick-hand/latin-400.css";
 import "@fontsource/caveat/latin-700.css";
@@ -211,6 +212,7 @@ function render() {
     note.textContent = document.querySelector("#results article")
       ? "Found some!"
       : "Try again?";
+  globe();
   flash = false;
 }
 let timer;
