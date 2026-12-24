@@ -1,0 +1,2236 @@
+[
+  {
+    "name": "Google Skills",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://skills.google"
+  },
+  {
+    "name": "Google Cloud learning platforms",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://cloud.google.com/learn/training"
+  },
+  {
+    "name": "Google Machine Learning",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://developers.google.com/machine-learning"
+  },
+  {
+    "name": "Grow with Google",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://grow.google"
+  },
+  {
+    "name": "Google AI for Developers",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://developers.google.com/ai"
+  },
+  {
+    "name": "Google Skillshop",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://skillshop.withgoogle.com"
+  },
+  {
+    "name": "Microsoft Learn",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learn.microsoft.com/training/browse"
+  },
+  {
+    "name": "IBM SkillsBuild",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://skillsbuild.org"
+  },
+  {
+    "name": "IBM Developer",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://developer.ibm.com"
+  },
+  {
+    "name": "AWS Skill Builder",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://aws.amazon.com/training"
+  },
+  {
+    "name": "AWS Educate",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://aws.amazon.com/education/awseducate"
+  },
+  {
+    "name": "NVIDIA Deep Learning Institute",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.nvidia.com/en-us/training"
+  },
+  {
+    "name": "OpenAI Academy",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.openai.com"
+  },
+  {
+    "name": "Anthropic Academy",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.claude.com"
+  },
+  {
+    "name": "Meta AI",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ai.meta.com"
+  },
+  {
+    "name": "Cisco Networking Academy",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.netacad.com"
+  },
+  {
+    "name": "Cisco Skills for All",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://skillsforall.com"
+  },
+  {
+    "name": "Intel AI",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.intel.com/content/www/us/en/developer/topic-technology/artificial-intelligence/overview.html"
+  },
+  {
+    "name": "Oracle University",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://education.oracle.com"
+  },
+  {
+    "name": "Salesforce Trailhead",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://trailhead.salesforce.com"
+  },
+  {
+    "name": "SAP Learning",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learning.sap.com"
+  },
+  {
+    "name": "Adobe Learn",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.adobe.com/learn"
+  },
+  {
+    "name": "GitHub Skills",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://skills.github.com"
+  },
+  {
+    "name": "Databricks Academy",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.databricks.com/learn/training"
+  },
+  {
+    "name": "Snowflake University",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://training.snowflake.com"
+  },
+  {
+    "name": "MongoDB University",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learn.mongodb.com"
+  },
+  {
+    "name": "Red Hat Training",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.redhat.com/en/services/training"
+  },
+  {
+    "name": "Huawei Talent",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://e.huawei.com/en/talent"
+  },
+  {
+    "name": "Alibaba Cloud Academy",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://edu.alibabacloud.com"
+  },
+  {
+    "name": "Qualcomm AI Hub",
+    "group": "A",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://aihub.qualcomm.com"
+  },
+  {
+    "name": "DeepLearning.AI",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.deeplearning.ai/courses"
+  },
+  {
+    "name": "Hugging Face Learn",
+    "group": "B",
+    "status": "Available but awaiting integration",
+    "website": "https://huggingface.co",
+    "catalogue": "https://huggingface.co/learn",
+    "method": "Public course index",
+    "enabled": true
+  },
+  {
+    "name": "Kaggle Learn",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.kaggle.com/learn"
+  },
+  {
+    "name": "fast.ai",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://course.fast.ai"
+  },
+  {
+    "name": "Elements of AI",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.elementsofai.com"
+  },
+  {
+    "name": "Microsoft AI for Beginners",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://github.com/microsoft/AI-For-Beginners"
+  },
+  {
+    "name": "Microsoft Generative AI for Beginners",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://github.com/microsoft/generative-ai-for-beginners"
+  },
+  {
+    "name": "Microsoft AI Agents for Beginners",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://github.com/microsoft/ai-agents-for-beginners"
+  },
+  {
+    "name": "LangChain Academy",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.langchain.com"
+  },
+  {
+    "name": "LlamaIndex",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://developers.llamaindex.ai"
+  },
+  {
+    "name": "Full Stack Deep Learning",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://fullstackdeeplearning.com"
+  },
+  {
+    "name": "Made With ML",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://madewithml.com"
+  },
+  {
+    "name": "DataTalks.Club",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://datatalks.club/courses"
+  },
+  {
+    "name": "OpenCV University",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://university.opencv.org"
+  },
+  {
+    "name": "Learn Prompting",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learnprompting.org/docs/introduction"
+  },
+  {
+    "name": "Prompt Engineering Guide",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.promptingguide.ai"
+  },
+  {
+    "name": "AI Planet",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ai-planet.com"
+  },
+  {
+    "name": "Machine Learning Mastery",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://machinelearningmastery.com"
+  },
+  {
+    "name": "Dive into Deep Learning",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://d2l.ai"
+  },
+  {
+    "name": "MLSysBook",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://mlsysbook.ai"
+  },
+  {
+    "name": "AI4ALL",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ai-4-all.org"
+  },
+  {
+    "name": "AI for Education",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.aiforeducation.io"
+  },
+  {
+    "name": "Roboflow",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://roboflow.com"
+  },
+  {
+    "name": "Weights & Biases",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://wandb.ai/site/courses"
+  },
+  {
+    "name": "MLOps Community",
+    "group": "B",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://mlops.community"
+  },
+  {
+    "name": "Coursera",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.coursera.org/courses"
+  },
+  {
+    "name": "edX",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.edx.org/learn"
+  },
+  {
+    "name": "Udemy",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.udemy.com"
+  },
+  {
+    "name": "FutureLearn",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.futurelearn.com/courses"
+  },
+  {
+    "name": "Alison",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://alison.com"
+  },
+  {
+    "name": "Great Learning Academy",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.mygreatlearning.com/academy"
+  },
+  {
+    "name": "Simplilearn SkillUp",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.simplilearn.com/skillup-free-online-courses"
+  },
+  {
+    "name": "freeCodeCamp",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.freecodecamp.org/learn"
+  },
+  {
+    "name": "DataCamp",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.datacamp.com/courses"
+  },
+  {
+    "name": "Codecademy",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.codecademy.com/catalog"
+  },
+  {
+    "name": "Udacity",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.udacity.com/catalog"
+  },
+  {
+    "name": "LinkedIn Learning",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.linkedin.com/learning"
+  },
+  {
+    "name": "OpenLearn",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.open.edu/openlearn/free-courses/full-catalogue"
+  },
+  {
+    "name": "Saylor Academy",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learn.saylor.org"
+  },
+  {
+    "name": "Khan Academy",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.khanacademy.org"
+  },
+  {
+    "name": "Study.com",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://study.com"
+  },
+  {
+    "name": "Cursa",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://cursa.app"
+  },
+  {
+    "name": "Mind Luster",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.mindluster.com"
+  },
+  {
+    "name": "Educative",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.educative.io/courses"
+  },
+  {
+    "name": "Scrimba",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://scrimba.com/courses"
+  },
+  {
+    "name": "Pluralsight",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.pluralsight.com"
+  },
+  {
+    "name": "O'Reilly Learning",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.oreilly.com/online-learning"
+  },
+  {
+    "name": "OpenClassrooms",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://openclassrooms.com/en/courses"
+  },
+  {
+    "name": "Skillshare",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.skillshare.com"
+  },
+  {
+    "name": "Academic Earth",
+    "group": "C",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academicearth.org"
+  },
+  {
+    "name": "Harvard University",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.harvard.edu"
+  },
+  {
+    "name": "Harvard CS50",
+    "group": "D",
+    "status": "Available but awaiting integration",
+    "website": "https://cs50.harvard.edu",
+    "catalogue": "https://cs50.harvard.edu/x/",
+    "method": "Public course index",
+    "enabled": true
+  },
+  {
+    "name": "Harvard Online",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.harvardonline.harvard.edu"
+  },
+  {
+    "name": "MIT OpenCourseWare",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ocw.mit.edu"
+  },
+  {
+    "name": "MIT Open Learning Library",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://openlearninglibrary.mit.edu"
+  },
+  {
+    "name": "Stanford Online",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://online.stanford.edu"
+  },
+  {
+    "name": "Stanford CS229",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://cs229.stanford.edu"
+  },
+  {
+    "name": "Stanford CS224N",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://web.stanford.edu/class/cs224n"
+  },
+  {
+    "name": "Stanford CS231N",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://cs231n.stanford.edu"
+  },
+  {
+    "name": "University of Helsinki",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.helsinki.fi/en"
+  },
+  {
+    "name": "UC Berkeley",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.berkeley.edu"
+  },
+  {
+    "name": "Carnegie Mellon University",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.cmu.edu"
+  },
+  {
+    "name": "University of Oxford",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.ox.ac.uk"
+  },
+  {
+    "name": "University of Cambridge",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.cam.ac.uk"
+  },
+  {
+    "name": "University of Washington",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.washington.edu"
+  },
+  {
+    "name": "University of Michigan",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://umich.edu"
+  },
+  {
+    "name": "University of Toronto",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.utoronto.ca"
+  },
+  {
+    "name": "University of Waterloo",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://uwaterloo.ca"
+  },
+  {
+    "name": "ETH Zurich",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ethz.ch"
+  },
+  {
+    "name": "EPFL",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.epfl.ch"
+  },
+  {
+    "name": "University of Edinburgh",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.ed.ac.uk"
+  },
+  {
+    "name": "Georgia Tech",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.gatech.edu"
+  },
+  {
+    "name": "Caltech",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.caltech.edu"
+  },
+  {
+    "name": "University of London",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.london.ac.uk"
+  },
+  {
+    "name": "Open University",
+    "group": "D",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.open.ac.uk"
+  },
+  {
+    "name": "SWAYAM",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://swayam.gov.in"
+  },
+  {
+    "name": "SWAYAM Plus",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://swayam-plus.swayam2.ac.in"
+  },
+  {
+    "name": "NPTEL",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://nptel.ac.in"
+  },
+  {
+    "name": "FutureSkills Prime",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://futureskillsprime.in"
+  },
+  {
+    "name": "IndiaAI",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://indiaai.gov.in"
+  },
+  {
+    "name": "YUVA AI for ALL",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "Skill India Digital Hub",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.skillindiadigital.gov.in"
+  },
+  {
+    "name": "iGOT Karmayogi",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://igotkarmayogi.gov.in"
+  },
+  {
+    "name": "Infosys Springboard",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://infyspringboard.onwingspan.com"
+  },
+  {
+    "name": "AICTE",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.aicte-india.org"
+  },
+  {
+    "name": "AICTE NEAT",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://neat.aicte-india.org"
+  },
+  {
+    "name": "IIT Madras Pravartak",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://pravartak.org.in"
+  },
+  {
+    "name": "IIT Bombay Spoken Tutorial",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://spoken-tutorial.org"
+  },
+  {
+    "name": "National Digital Library of India",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ndl.iitkgp.ac.in"
+  },
+  {
+    "name": "DIKSHA",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://diksha.gov.in"
+  },
+  {
+    "name": "NIELIT",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.nielit.gov.in"
+  },
+  {
+    "name": "Reliance Foundation Skilling Academy",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "TCS iON",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.tcsion.com"
+  },
+  {
+    "name": "NASSCOM",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://nasscom.in"
+  },
+  {
+    "name": "GUVI",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.guvi.in"
+  },
+  {
+    "name": "Internshala Trainings",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://trainings.internshala.com"
+  },
+  {
+    "name": "Unstop",
+    "group": "E",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://unstop.com"
+  },
+  {
+    "name": "n8n",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://docs.n8n.io/courses"
+  },
+  {
+    "name": "Make Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.make.com"
+  },
+  {
+    "name": "Zapier",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://zapier.com/learn"
+  },
+  {
+    "name": "HubSpot Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.hubspot.com"
+  },
+  {
+    "name": "UiPath Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.uipath.com"
+  },
+  {
+    "name": "Automation Anywhere University",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://university.automationanywhere.com"
+  },
+  {
+    "name": "Workato Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.workato.com"
+  },
+  {
+    "name": "Airtable Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.airtable.com"
+  },
+  {
+    "name": "Bubble Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://bubble.io/academy"
+  },
+  {
+    "name": "Webflow University",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://university.webflow.com"
+  },
+  {
+    "name": "FlutterFlow",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://docs.flutterflow.io"
+  },
+  {
+    "name": "Botpress Academy",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://botpress.com/academy"
+  },
+  {
+    "name": "Voiceflow",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.voiceflow.com"
+  },
+  {
+    "name": "Dify",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://docs.dify.ai"
+  },
+  {
+    "name": "Flowise",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://docs.flowiseai.com"
+  },
+  {
+    "name": "CrewAI",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learn.crewai.com"
+  },
+  {
+    "name": "Relevance AI",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://relevanceai.com"
+  },
+  {
+    "name": "Rasa",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://rasa.com"
+  },
+  {
+    "name": "ServiceNow Learning",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://nowlearning.servicenow.com"
+  },
+  {
+    "name": "Zoho Spark",
+    "group": "F",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.zoho.com/spark"
+  },
+  {
+    "name": "Canva Design School",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.canva.com/designschool"
+  },
+  {
+    "name": "Semrush Academy",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.semrush.com/academy"
+  },
+  {
+    "name": "Ahrefs Academy",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ahrefs.com/academy"
+  },
+  {
+    "name": "Meta Blueprint",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.facebook.com/business/learn"
+  },
+  {
+    "name": "TikTok Academy",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.tiktokacademy.com"
+  },
+  {
+    "name": "Runway Academy",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.runwayml.com"
+  },
+  {
+    "name": "ElevenLabs",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://elevenlabs.io"
+  },
+  {
+    "name": "HeyGen",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.heygen.com"
+  },
+  {
+    "name": "Synthesia",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.synthesia.io"
+  },
+  {
+    "name": "Descript",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.descript.com"
+  },
+  {
+    "name": "Figma Learn",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://help.figma.com"
+  },
+  {
+    "name": "Notion Academy",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.notion.com"
+  },
+  {
+    "name": "Jasper",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.jasper.ai"
+  },
+  {
+    "name": "Copy.ai",
+    "group": "G",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.copy.ai"
+  },
+  {
+    "name": "WHO Academy",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.who.int"
+  },
+  {
+    "name": "OpenWHO",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://openwho.org"
+  },
+  {
+    "name": "Stanford AIMI",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://aimi.stanford.edu"
+  },
+  {
+    "name": "MIT Critical Data",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://criticaldata.mit.edu"
+  },
+  {
+    "name": "PhysioNet",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://physionet.org"
+  },
+  {
+    "name": "National Institutes of Health",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.nih.gov"
+  },
+  {
+    "name": "EMBL-EBI Training",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.ebi.ac.uk/training"
+  },
+  {
+    "name": "Global Health Network",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://globalhealthtrainingcentre.tghn.org"
+  },
+  {
+    "name": "Research4Life",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.research4life.org"
+  },
+  {
+    "name": "Health Education England e-Learning",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.e-lfh.org.uk"
+  },
+  {
+    "name": "RSNA",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.rsna.org"
+  },
+  {
+    "name": "American Medical Association Ed Hub",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://edhub.ama-assn.org"
+  },
+  {
+    "name": "Digital Health Academy",
+    "group": "H",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "W3Schools",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.w3schools.com"
+  },
+  {
+    "name": "GeeksforGeeks",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.geeksforgeeks.org"
+  },
+  {
+    "name": "TutorialsPoint",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.tutorialspoint.com"
+  },
+  {
+    "name": "Programiz",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.programiz.com"
+  },
+  {
+    "name": "Real Python",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://realpython.com"
+  },
+  {
+    "name": "HackerRank",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.hackerrank.com"
+  },
+  {
+    "name": "LeetCode",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://leetcode.com"
+  },
+  {
+    "name": "Replit",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://replit.com"
+  },
+  {
+    "name": "Vercel AI SDK",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://ai-sdk.dev"
+  },
+  {
+    "name": "Cloudflare Developers",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://developers.cloudflare.com"
+  },
+  {
+    "name": "Docker",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.docker.com"
+  },
+  {
+    "name": "Linux Foundation Training",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://training.linuxfoundation.org"
+  },
+  {
+    "name": "PyTorch Tutorials",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://pytorch.org/tutorials"
+  },
+  {
+    "name": "TensorFlow Tutorials",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.tensorflow.org/tutorials"
+  },
+  {
+    "name": "Keras",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://keras.io"
+  },
+  {
+    "name": "Scikit-learn",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://scikit-learn.org"
+  },
+  {
+    "name": "Dataquest",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.dataquest.io"
+  },
+  {
+    "name": "JetBrains Academy",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.jetbrains.com/academy"
+  },
+  {
+    "name": "D2L",
+    "group": "I",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "UNESCO",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.unesco.org"
+  },
+  {
+    "name": "UNICEF Agora",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://agora.unicef.org"
+  },
+  {
+    "name": "ITU Academy",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://academy.itu.int"
+  },
+  {
+    "name": "World Bank Open Learning Campus",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://olc.worldbank.org"
+  },
+  {
+    "name": "UN CC:e-Learn",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://unccelearn.org"
+  },
+  {
+    "name": "European Digital Skills Platform",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://digital-skills-jobs.europa.eu"
+  },
+  {
+    "name": "AI Singapore",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://aisingapore.org"
+  },
+  {
+    "name": "LearnAI Singapore",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://learn.aisingapore.org"
+  },
+  {
+    "name": "Digital Skills and Jobs Coalition",
+    "group": "J",
+    "status": "Duplicate source",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://digital-skills-jobs.europa.eu",
+    "duplicateOf": "European Digital Skills Platform"
+  },
+  {
+    "name": "Commonwealth of Learning",
+    "group": "J",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.col.org"
+  },
+  {
+    "name": "Class Central",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.classcentral.com"
+  },
+  {
+    "name": "MOOC List",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.mooc-list.com"
+  },
+  {
+    "name": "CourseTalk",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "Open Education Global",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.oeglobal.org"
+  },
+  {
+    "name": "OER Commons",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://oercommons.org"
+  },
+  {
+    "name": "Open Culture",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.openculture.com"
+  },
+  {
+    "name": "Coursesity",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://coursesity.com"
+  },
+  {
+    "name": "Course Report",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.coursereport.com"
+  },
+  {
+    "name": "CourseBuffet",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://www.coursebuffet.com"
+  },
+  {
+    "name": "DigitalDefynd",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false,
+    "candidate": "https://digitaldefynd.com"
+  },
+  {
+    "name": "Free Courses Online",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "LearnPact",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "HowToAI",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "Learn with Zavi",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "LearnMango",
+    "group": "K",
+    "status": "Requires manual review",
+    "website": null,
+    "catalogue": null,
+    "method": null,
+    "enabled": false
+  },
+  {
+    "name": "https://github.com/mubaid/awesome-free-ai-certifications",
+    "group": "L",
+    "status": "Requires manual review",
+    "website": "https://github.com/mubaid/awesome-free-ai-certifications",
+    "catalogue": "https://github.com/mubaid/awesome-free-ai-certifications",
+    "method": "Directory leads only",
+    "enabled": false,
+    "pushed": "2026-12-22T08:50:05Z",
+    "license": "MIT",
+    "archived": false,
+    "description": "A maintained catalog of free AI courses that grant a certificate or badge on completion \u2014 covering generative AI, AI agents and RAG, prompt engineering, machine learning, and AI development tools."
+  },
+  {
+    "name": "https://github.com/asirihewage/free-ai-certifications",
+    "group": "L",
+    "status": "Requires manual review",
+    "website": "https://github.com/asirihewage/free-ai-certifications",
+    "catalogue": "https://github.com/asirihewage/free-ai-certifications",
+    "method": "Directory leads only",
+    "enabled": false,
+    "pushed": "2026-08-01T12:08:26Z",
+    "license": null,
+    "archived": false,
+    "description": "A curated list of free AI, Machine Learning, and Data Science certification courses from trusted platforms like Google, Microsoft, IBM, AWS, NVIDIA, and more."
+  },
+  {
+    "name": "https://github.com/josephmisiti/awesome-machine-learning",
+    "group": "L",
+    "status": "Requires manual review",
+    "website": "https://github.com/josephmisiti/awesome-machine-learning",
+    "catalogue": "https://github.com/josephmisiti/awesome-machine-learning",
+    "method": "Directory leads only",
+    "enabled": false,
+    "pushed": "2026-12-23T21:59:43Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "description": "A curated list of awesome Machine Learning frameworks, libraries and software."
+  },
+  {
+    "name": "https://github.com/steven2358/awesome-generative-ai",
+    "group": "L",
+    "status": "Requires manual review",
+    "website": "https://github.com/steven2358/awesome-generative-ai",
+    "catalogue": "https://github.com/steven2358/awesome-generative-ai",
+    "method": "Directory leads only",
+    "enabled": false,
+    "pushed": "2026-12-19T22:58:24Z",
+    "license": "CC0-1.0",
+    "archived": false,
+    "description": "A curated list of modern Generative Artificial Intelligence projects and services"
+  },
+  {
+    "name": "https://github.com/EbookFoundation/free-programming-books",
+    "group": "L",
+    "status": "Requires manual review",
+    "website": "https://github.com/EbookFoundation/free-programming-books",
+    "catalogue": "https://github.com/EbookFoundation/free-programming-books",
+    "method": "Directory leads only",
+    "enabled": false,
+    "pushed": "2026-12-21T23:07:30Z",
+    "license": "CC-BY-4.0",
+    "archived": false,
+    "description": ":books: Freely available programming books"
+  }
+]

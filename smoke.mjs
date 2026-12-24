@@ -34,7 +34,7 @@ const click = (s) => p.locator(s).first().click();
 await p.fill("#search input", "python");
 await p.press("#search input", "Enter");
 await p.waitForSelector("#results article");
-assert.equal(await p.locator("article").count(), 2);
+assert.equal(await p.locator("article").count(), 3);
 await click('[data-act="save:python"]');
 await click('[data-act="compare:python"]');
 await go("compare");
@@ -96,16 +96,16 @@ for (const query of ["prompt engineering", "prompt writing"]) {
 }
 await click('nav a[href="#certificates"]');
 await p.waitForSelector("h2:text('Free certificates')");
-assert.equal(await p.locator("article").count(), 5);
+assert.equal(await p.locator("article").count(), 11);
 assert.equal(
   await p.locator("article").filter({ hasText: "Free reading" }).count(),
   0,
 );
 await click('nav a[href="#explore"]');
 await p.waitForSelector("h2:text('Explore courses')");
-assert.equal(await p.locator("article").count(), 11);
+assert.equal(await p.locator("article").count(), 12);
 await p.selectOption("[name=provider]", "Hugging Face");
-assert.equal(await p.locator("article").count(), 1);
+assert.equal(await p.locator("article").count(), 4);
 assert.deepEqual(errors, []);
 console.log("passed", base);
 await b.close();

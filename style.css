@@ -876,3 +876,37 @@ main {
     padding: 8px 12px;
   }
 }
+.pulse {
+  padding-block: 28px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.metrics > div {
+  border: 2px solid;
+  border-radius: 18px;
+  padding: 16px;
+  background: var(--blue);
+  box-shadow: 2px 3px var(--ink);
+}
+.metrics > div:nth-child(even) {
+  background: var(--sage);
+}
+.metrics strong {
+  font: 700 30px var(--font);
+  overflow-wrap: anywhere;
+}
+details {
+  overflow-wrap: anywhere;
+}
+#unlock input,
+#candidate input {
+  background: white;
+  border: 2px solid;
+  padding: 10px;
+  border-radius: 14px;
+  max-width: 100%;
+}

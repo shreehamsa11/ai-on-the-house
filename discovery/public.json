@@ -1,0 +1,302 @@
+{
+  "courses": [
+    {
+      "id": "x",
+      "title": "CS50x 2026",
+      "url": "https://cs50.harvard.edu/x/",
+      "provider": "Harvard CS50",
+      "topic": "Computer Science",
+      "summary": "Learn algorithms and data structures before building AI applications.",
+      "level": "Not specified",
+      "weeks": 11,
+      "duration": "11 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/x/certificate/",
+      "checked": "2026-12-24T18:14:46+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:10:37+00:00",
+      "newToday": true
+    },
+    {
+      "id": "web",
+      "title": "CS50\u2019s Web Programming with Python and JavaScript",
+      "url": "https://cs50.harvard.edu/web/",
+      "provider": "Harvard CS50",
+      "topic": "AI App Development",
+      "summary": "Build web applications with Python and JavaScript.",
+      "level": "Not specified",
+      "weeks": 9,
+      "duration": "9 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/web/certificate/",
+      "checked": "2026-12-24T18:14:59+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:24+00:00",
+      "newToday": true
+    },
+    {
+      "id": "sql",
+      "title": "CS50\u2019s Introduction to Databases with SQL",
+      "url": "https://cs50.harvard.edu/sql/",
+      "provider": "Harvard CS50",
+      "topic": "Data Science",
+      "summary": "Explore Data Science through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 7,
+      "duration": "7 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/sql/certificate/",
+      "checked": "2026-12-24T18:14:57+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:22+00:00",
+      "newToday": true
+    },
+    {
+      "id": "scratch",
+      "title": "CS50\u2019s Introduction to Programming with Scratch",
+      "url": "https://cs50.harvard.edu/scratch/",
+      "provider": "Harvard CS50",
+      "topic": "AI Foundations",
+      "summary": "Practise logic and sequencing with visual programming.",
+      "level": "Not specified",
+      "weeks": 9,
+      "duration": "9 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/scratch/certificate/",
+      "checked": "2026-12-24T18:14:55+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:20+00:00",
+      "newToday": true
+    },
+    {
+      "id": "r",
+      "title": "CS50\u2019s Introduction to Programming with R",
+      "url": "https://cs50.harvard.edu/r/",
+      "provider": "Harvard CS50",
+      "topic": "Data Science",
+      "summary": "Explore Data Science through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 7,
+      "duration": "7 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/r/certificate/",
+      "checked": "2026-12-24T18:14:53+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:19+00:00",
+      "newToday": true
+    },
+    {
+      "id": "python",
+      "title": "CS50\u2019s Introduction to Programming with Python",
+      "url": "https://cs50.harvard.edu/python/",
+      "provider": "Harvard CS50",
+      "topic": "Python for AI",
+      "summary": "Explore Python for AI through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 10,
+      "duration": "10 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/python/certificate/",
+      "checked": "2026-12-24T18:14:52+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:17+00:00",
+      "newToday": true
+    },
+    {
+      "id": "business",
+      "title": "CS50\u2019s Computer Science for Business",
+      "url": "https://cs50.harvard.edu/business/",
+      "provider": "Harvard CS50",
+      "topic": "AI for Business",
+      "summary": "Explore how computing decisions affect products and businesses.",
+      "level": "Not specified",
+      "weeks": 9,
+      "duration": "9 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/business/certificate/",
+      "checked": "2026-12-24T18:14:50+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:15+00:00",
+      "newToday": true
+    },
+    {
+      "id": "ai",
+      "title": "CS50\u2019s Introduction to Artificial Intelligence with Python",
+      "url": "https://cs50.harvard.edu/ai/",
+      "provider": "Harvard CS50",
+      "topic": "Machine Learning",
+      "summary": "Explore Machine Learning through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 7,
+      "duration": "7 weeks",
+      "icon": "brain",
+      "evidence": "https://cs50.harvard.edu/ai/certificate/",
+      "checked": "2026-12-24T18:14:48+00:00",
+      "proof": [
+        " welcome to \u201ctake\u201d this course for free via this OpenCourseWare by working your way through the co",
+        "you will be eligible for a free CS50 Certificate like the below. F"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free CS50 certificate",
+      "condition": "See provider requirements. The edX upgrade is separate.",
+      "first": "2026-12-24T18:09:14+00:00",
+      "newToday": true
+    },
+    {
+      "id": "hf-diffusion-course",
+      "title": "Diffusion Course",
+      "url": "https://huggingface.co/learn/diffusion-course",
+      "provider": "Hugging Face",
+      "topic": "Image Generation",
+      "summary": "Explore how diffusion models turn noise into images.",
+      "level": "Not specified",
+      "weeks": 0,
+      "duration": "Not specified",
+      "icon": "bot",
+      "evidence": "https://huggingface.co/learn/diffusion-course",
+      "checked": "2026-12-24T18:14:39+00:00",
+      "proof": [
+        "fusion Models Course In this free course, you will: \ud83d\udc69\u200d\ud83c\udf93 Study the theory be \u2022 urrently we do not have any certification for this course. "
+      ],
+      "category": "C",
+      "freeCertificate": false,
+      "cert": "No certificate",
+      "condition": "Check the official course for assessment requirements.",
+      "first": "2026-12-24T18:09:07+00:00",
+      "newToday": true
+    },
+    {
+      "id": "hf-deep-rl-course",
+      "title": "Deep RL Course",
+      "url": "https://huggingface.co/learn/deep-rl-course",
+      "provider": "Hugging Face",
+      "topic": "Deep Reinforcement Learning",
+      "summary": "Train agents to learn from rewards in simulated environments.",
+      "level": "Not specified",
+      "weeks": 0,
+      "duration": "Not specified",
+      "icon": "bot",
+      "evidence": "https://huggingface.co/learn/deep-rl-course",
+      "checked": "2026-12-24T18:14:30+00:00",
+      "proof": [
+        "ginner to expert . It\u2019s completely free and open-source! In this introduct \u2022 -paced . Both paths are completely free . Whatever path you choose, we adv \u2022 ertification process is completely free : To get a certificate of completi \u2022 Process The certification process is completely free : To get a certif"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free course certificate",
+      "condition": "Check the official course for assessment requirements.",
+      "first": "2026-12-24T18:09:00+00:00",
+      "newToday": true
+    },
+    {
+      "id": "agents",
+      "title": "Agents Course",
+      "url": "https://huggingface.co/learn/agents-course",
+      "provider": "Hugging Face",
+      "topic": "AI Agents",
+      "summary": "Explore AI Agents through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 0,
+      "duration": "Not specified",
+      "icon": "bot",
+      "evidence": "https://huggingface.co/learn/agents-course",
+      "checked": "2026-12-24T18:14:28+00:00",
+      "proof": [
+        "c in AI today: Agents ! This free course will take you on a journey, from b \u2022 ertification process is completely free : To get a certification for funda \u2022 fy us . The certification process is completely free : To get a certif"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free course certificate",
+      "condition": "Check the official course for assessment requirements.",
+      "first": "2026-12-24T18:08:58+00:00",
+      "newToday": true
+    },
+    {
+      "id": "hf-smol-course",
+      "title": "a smol course",
+      "url": "https://huggingface.co/learn/smol-course",
+      "provider": "Hugging Face",
+      "topic": "AI Foundations",
+      "summary": "Explore AI Foundations through the provider\u2019s course material.",
+      "level": "Not specified",
+      "weeks": 0,
+      "duration": "Not specified",
+      "icon": "bot",
+      "evidence": "https://huggingface.co/learn/smol-course",
+      "checked": "2026-12-24T18:14:26+00:00",
+      "proof": [
+        "uning Language Models ! This free course will take you on a journey, from b \u2022 ertification process is completely free : To get a certification for funda \u2022 fy us . The certification process is completely free : To get a certif"
+      ],
+      "category": "A",
+      "freeCertificate": true,
+      "cert": "Free course certificate",
+      "condition": "Check the official course for assessment requirements.",
+      "first": "2026-12-24T18:08:56+00:00",
+      "newToday": true
+    }
+  ],
+  "last": "2026-12-24T18:14:59+00:00",
+  "status": "success",
+  "providers": [
+    {
+      "name": "Hugging Face Learn",
+      "url": "https://huggingface.co/learn",
+      "last": "2026-12-24T18:14:41+00:00"
+    },
+    {
+      "name": "Harvard CS50",
+      "url": "https://cs50.harvard.edu/x/",
+      "last": "2026-12-24T18:14:59+00:00"
+    }
+  ]
+}

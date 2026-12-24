@@ -74,3 +74,7 @@ Production acceptance requires search, comparison, roadmaps, authenticated perso
 ## Design review 05 • AI support skills
 
 The catalogue now includes four Microsoft Generative AI for Beginners lessons, a Learn Prompting guide and an OpenAI Academy resource. Follow the prompt writing roadmap from model basics to responsible use. Official links live in data.js. Free reading does not establish free credentials or free API use. The original five records remain the only entries in the free certificate view.
+
+## Design review 06 • automated discovery
+
+Use [the discovery guide](discovery/README.md) for this branch. It supersedes the static catalogue setup above. The review includes a database-backed catalogue, a separate reading collection and a private Discovery desk. The production schedule is disabled. No changes to the default branch or hosted Sites release are implied.

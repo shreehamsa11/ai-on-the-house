@@ -1,0 +1,2 @@
+# Reference only. Requires approval, a persistent Linux worker, UTC cron and an enabled database setting.
+# 30 0 * * * cd /srv/ai-on-the-house && /usr/bin/python3 discovery/scheduler.py
