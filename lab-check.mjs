@@ -13,7 +13,9 @@ try {
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(9000);
-    await p.goto("http://localhost:3000/#lab");
+    await p.goto(
+      (process.env.TEST_ORIGIN || "http://localhost:3000") + "/#lab",
+    );
     await p.waitForSelector("#labcount");
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(400);

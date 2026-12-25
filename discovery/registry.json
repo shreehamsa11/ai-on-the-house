@@ -47,7 +47,7 @@
     "catalogue": null,
     "method": null,
     "enabled": false,
-    "candidate": "https://developers.google.com/ai"
+    "candidate": "https://ai.google.dev/"
   },
   {
     "name": "Google Skillshop",

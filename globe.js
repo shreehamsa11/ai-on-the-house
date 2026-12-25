@@ -15,8 +15,8 @@ export async function globe() {
   const canvas = document.querySelector(".planet");
   if (!canvas) return;
   maps ??= Promise.all([
-    texture("/earth_atmos_2048.jpg"),
-    texture("/earth_clouds_1024.png"),
+    texture("./earth_atmos_2048.jpg"),
+    texture("./earth_clouds_1024.png"),
   ]);
   const [land, cloud] = await maps;
   if (!canvas.isConnected) return;

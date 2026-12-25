@@ -1,11 +1,16 @@
 import { circuit, showMatches } from "./circuit";
 const labState = { term: "", topic: "", level: "", cert: "" };
-import { studio, setupStudio } from "./studio";
-import { panel, when } from "./discovery-ui";
+const when = (x) =>
+  x
+    ? new Date(x).toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short",
+      }) + " IST"
+    : "No successful scan";
 import snapshot from "./discovery/public.json";
-let feed = snapshot,
-  all = [],
-  online = false;
+const feed = snapshot;
+let all = [];
 function hydrate() {
   all = baseline.map((old) => {
     const item = feed.courses.find((x) => x.id === old.id);
@@ -29,34 +34,7 @@ function hydrate() {
   for (const item of feed.courses)
     if (!all.some((c) => c.id === item.id)) all.push(item);
 }
-async function reload(force = true) {
-  try {
-    const response = await fetch("/api/catalogue", { cache: "no-store" });
-    if (
-      response.ok &&
-      response.headers.get("content-type")?.includes("application/json")
-    ) {
-      const fresh = await response.json();
-      const changed = JSON.stringify(fresh) !== JSON.stringify(feed) || !online;
-      feed = fresh;
-      online = true;
-      hydrate();
-      if (
-        !force &&
-        (!changed || document.activeElement?.matches("input,select,textarea"))
-      )
-        return;
-    } else if (!force) return;
-  } catch {
-    if (online) {
-      online = false;
-      feed = { ...feed, status: "Connection lost · last known data" };
-      if (!force) render();
-    }
-    if (!force) return;
-  }
-  render();
-}
+
 hydrate();
 function stats() {
   const live = visible().filter((c) => c.category);
@@ -78,7 +56,7 @@ function stats() {
  ]
    .map(([k, v]) => `<div>${k}<strong>${v}</strong></div>`)
    .join("")}</div>
- <p>Last successful scan · ${when(feed.last)} · ${online ? "Development database" : "Saved snapshot"} · ${feed.status} <br>Next scheduled search · Off during design review</p><div class="row">${link("providers", "Provider directory →")}${link("reading", "Prompting & AI reading →")}</div></section>`;
+ <p>Last successful scan · ${when(feed.last)} · Provider terms may change.</p><div class="row">${link("providers", "Provider directory →")}${link("reading", "Prompting & AI reading →")}</div></section>`;
 }
 function discoveries() {
   const items = visible().filter((c) => c.category);
@@ -156,18 +134,17 @@ const root = document.querySelector("#app"),
       .replaceAll("<", "&lt;")
       .replaceAll('"', "&quot;"),
   I = (name) => `<i data-lucide="${name}"></i>`;
-let state = JSON.parse(localStorage.scoutV1 || "null") || {
+let state = JSON.parse(localStorage.scoutPublicV1 || "null") || {
     saved: {},
     compare: [],
     hidden: [],
     design: defaults,
   },
-  draft,
   filters = {},
   q = "",
   notice = "",
   flash = false;
-const save = () => (localStorage.scoutV1 = JSON.stringify(state));
+const save = () => (localStorage.scoutPublicV1 = JSON.stringify(state));
 const visible = () =>
   all.filter((c) => !c.inactive && !state.hidden.includes(c.id));
 const by = (id) =>
@@ -176,7 +153,9 @@ const by = (id) =>
     ? { id: "archived", inactive: true, title: "Archived course" }
     : null);
 const route = () =>
-  location.hash === "#lab" ? "home" : location.hash.slice(1) || "home";
+  ["#lab", "#owner", "#editor", "#draft", "#discovery"].includes(location.hash)
+    ? "home"
+    : location.hash.slice(1) || "home";
 const link = (r, l, cls = "") =>
   `<a class="${cls} ${r === route() ? "active" : ""}" href="#${r}">${l}</a>`;
 const button = (a, l, cls = "") =>
@@ -209,7 +188,7 @@ function home(d) {
     );
   return `<section class="hero wrap"><div class="intro"><span class="tape">${I("sparkles")} AI skills. Zero bills.</span><h1>${esc(d.headline)}<br><em>${esc(d.second)}</em></h1><p>Meet Scout, your friendly little robot on a mission to find the internet’s best free AI courses.</p>${search()}<div class="row ctas">${link("explore", esc(d.cta) + " " + I("arrow-right"), "btn primary")}${link("certificates", I("award") + " Show me free certificates", "btn")}</div></div>${scene}</section>
 ${lab()}${d.show ? `<details class="wrap picks"><summary>Scout’s picks</summary>${grid(list.slice(0, 3))}</details>` : ""}
-${stats()}<section class="wrap page"><h2>The internet’s free AI classroom</h2><p>${list.length} learning options · ${list.filter((c) => c.freeCertificate).length} with free certificates · ${new Set(list.map((c) => c.provider)).size} providers · Verified course catalogue</p><div class="row">${[...new Set(list.map((c) => c.topic))].map((t) => button("topic:" + t, t, "btn")).join("")}</div><h3>How it works</h3><p>Explore the catalogue, compare up to four courses and save a shortlist. Enrol with the provider, then track your progress here.</p>${link("roadmaps", "See learning roadmaps →", "btn")}<details><summary>Are certificates really free?</summary>Only the Free certificates page lists exclusively verified free credentials. Completion requirements apply. Paid upgrades are optional.</details><details><summary>Where does Scout search?</summary>Scout searches stored records in this preview. Provider terms may change.</details></section>`;
+${stats()}<section class="wrap page"><h2>The internet’s free AI classroom</h2><p>${list.length} learning options · ${list.filter((c) => c.freeCertificate).length} with free certificates · ${new Set(list.map((c) => c.provider)).size} providers · Verified course catalogue</p><div class="row">${[...new Set(list.map((c) => c.topic))].map((t) => button("topic:" + t, t, "btn")).join("")}</div><h3>How it works</h3><p>Explore the catalogue, compare up to four courses and save a shortlist. Enrol with the provider, then track your progress here.</p>${link("roadmaps", "See learning roadmaps →", "btn")}<details><summary>Are certificates really free?</summary>Only the Free certificates page lists exclusively verified free credentials. Completion requirements apply. Paid upgrades are optional.</details><details><summary>Where does Scout search?</summary>Scout searches the current catalogue. Provider terms may change.</details></section>`;
 }
 function select(key, label, values) {
   return `<label>${label}<select name="${key}">${values.map((v) => `<option ${filters[key] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
@@ -292,7 +271,7 @@ function matches(q, filters) {
 }
 function results() {
   const list = matches(q, filters);
-  return `<p role="status">${list.length} results in the preview catalogue · ${list.filter((c) => c.freeCertificate).length} with free certificates</p>${grid(list)}`;
+  return `<p role="status">${list.length} results in the catalogue · ${list.filter((c) => c.freeCertificate).length} with free certificates</p>${grid(list)}`;
 }
 function explore(r) {
   return `${flash ? '<div class="mini scan">' + scene + "</div>" : ""}<h2>${r === "certificates" ? "Free certificates" : r === "reading" ? "Free reading" : "Explore courses"}</h2>${search()}<form class="row" id="filters">${[
@@ -316,7 +295,7 @@ function explore(r) {
 }
 function detail(c) {
   if (c.inactive) return "Course unavailable. Saved progress retained.";
-  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level === "Not specified" ? "Level unlisted" : c.level} · ${c.duration === "Not specified" ? "Duration unlisted" : c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
+  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level === "Not specified" ? "Level unlisted" : c.level} · ${c.duration === "Not specified" ? "Duration unlisted" : c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank" rel="noopener">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
 }
 function compare() {
   return `<h2>Compare courses</h2>Pick up to four courses.<div class="options">${visible()
@@ -358,43 +337,6 @@ function learning() {
 }
 const completed = () =>
   Object.values(state.saved).filter((v) => v === 100).length;
-let deskQuery = "",
-  deskFilter = "All";
-function deskRows() {
-  const items = all.filter(
-    (c) =>
-      !c.inactive &&
-      deskQuery
-        .toLowerCase()
-        .trim()
-        .split(/\s+/)
-        .every((w) =>
-          [c.title, c.topic, c.provider, c.cert, c.level]
-            .join(" ")
-            .toLowerCase()
-            .includes(w),
-        ) &&
-      {
-        All: true,
-        Hidden: state.hidden.includes(c.id),
-        Visible: !state.hidden.includes(c.id),
-        Reading: !!c.format,
-        Certificates: c.freeCertificate,
-      }[deskFilter],
-  );
-  return `<div class="row split"><small role="status">${items.length} matching items</small><small>Visibility on this browser</small></div>${items.map((c) => `<div class="deskrow"><span>${I(c.icon)}</span><div>${link(c.id, c.title)}<small>${c.provider} · ${c.topic}</small></div><small>${c.cert}</small>${button("hide:" + c.id, state.hidden.includes(c.id) ? "Show" : "Hide", "btn")}</div>`).join("") || "<p>No matches. Try a different provider or topic.</p>"}`;
-}
-function owner() {
-  return (
-    studio() +
-    `<div class="desk"><h3>Development tools</h3><p>These controls are separate from the simulation.</p><div class="row">${link("discovery", "Private discovery desk →", "btn primary")}${link("editor", "Visual editor", "btn")}</div>
- <section class="deskbox"><div class="row split"><h3>Catalogue</h3>${state.previous ? button("undo", "Restore previous design", "btn") : ""}</div>
- <div class="row desktools"><div class="lookup">${I("search")}<input type="search" id="deskquery" aria-label="Search owner catalogue" value="${esc(deskQuery)}" placeholder="Search titles, providers or topics"></div>
- <select id="deskfilter" aria-label="Filter catalogue">${["All", "Visible", "Hidden", "Certificates", "Reading"].map((k) => `<option ${k === deskFilter ? "selected" : ""}>${k}</option>`).join("")}</select></div>
- <div id="deskrows">${deskRows()}</div></section>
- <p>Visibility and design changes stay in this browser. Unlock the private discovery desk for reports, source controls and verification records.</p></div>`
-  );
-}
 function attachSearch() {
   const input = root.querySelector(".hero #search input");
   if (!input) return;
@@ -493,29 +435,14 @@ function attachSearch() {
     opts[active].scrollIntoView({ block: "nearest" });
   };
 }
-function editor() {
-  draft ??= { ...state.design };
-  return `<h2>Visual editor</h2><form id="editor"><div class="options">${Object.entries(
-    draft,
-  )
-    .map(
-      ([k, v]) =>
-        `<label>${k} ${k === "font" || k === "feature" ? `<select name="${k}">${(k === "font" ? ["Kalam", "Caveat", "Patrick Hand"] : all.map((c) => c.title)).map((t, i) => `<option value="${k === "font" ? t : i}" ${(k === "font" ? t : i) == v ? "selected" : ""}>${t}</option>`).join("")}</select>` : `<input name="${k}" type="${typeof v === "boolean" ? "checkbox" : typeof defaults[k] === "string" && defaults[k].startsWith("#") ? "color" : "text"}" ${v === true ? "checked" : ""} value="${esc(v)}" maxlength="70">`}</label>`,
-    )
-    .join(
-      "",
-    )}</div></form><div class="row">${link("draft", "Preview draft", "btn primary")}${button("discard", "Discard changes", "btn")}</div>`;
-}
 function render() {
   let r = route(),
-    d = r === "draft" && draft ? draft : state.design;
+    d = defaults;
   for (let k in d)
     if (String(defaults[k]).startsWith("#") || k === "font")
       document.body.style.setProperty("--" + k, d[k]);
   document.body.className = (d.motion ? "" : "still ") + (flash ? "found" : "");
-  document.body.classList.toggle("ownerView", r === "owner");
-  root.innerHTML = `${r === "draft" ? `<aside>Draft only ${link("editor", "Keep editing", "btn")} ${button("apply", "Apply locally", "btn")}</aside>` : ""}${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home", "draft"].includes(r) ? home(d) : `<section class="wrap page">${r === "discovery" ? panel(reload) : r === "fresh" ? discoveries() : r === "providers" ? providers() : by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "owner" ? owner() : r === "editor" ? editor() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>Prompt writing &amp; engineering</h3><p>Start with how language models work, write your first prompt, then test and review the results.</p>${grid(promptPath.map(by).filter((c) => visible().includes(c)))}<h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Preview only ${link("owner", I("settings") + " Owner dashboard")}</footer><div role="status" id="toast"></div>`;
-  setupStudio(root);
+  root.innerHTML = `${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home"].includes(r) ? home(d) : `<section class="wrap page">${r === "fresh" ? discoveries() : r === "providers" ? providers() : by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>Prompt writing &amp; engineering</h3><p>Start with how language models work, write your first prompt, then test and review the results.</p>${grid(promptPath.map(by).filter((c) => visible().includes(c)))}<h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Your learning progress stays on this device.</footer><div role="status" id="toast"></div>`;
   createIcons({ icons });
   const note = document.querySelector(".mini .note");
   if (note)
@@ -556,28 +483,6 @@ function act(a) {
     filters = id ? { topic: id } : {};
     location.hash = "explore";
   }
-  if (key === "hide") {
-    if (state.hidden.includes(id))
-      state.hidden = state.hidden.filter((x) => x !== id);
-    else {
-      state.hidden.push(id);
-      state.compare = state.compare.filter((x) => x !== id);
-    }
-  }
-  if (key === "apply" && draft) {
-    state.previous = state.design;
-    state.design = draft;
-    draft = null;
-    location.hash = "home";
-  }
-  if (key === "discard" || key === "undo") {
-    draft = null;
-    if (key === "undo") {
-      state.design = state.previous;
-      delete state.previous;
-    }
-    location.hash = "owner";
-  }
   save();
   render();
   if (key === "save")
@@ -613,12 +518,6 @@ root.onclick = (e) => {
   }
 };
 root.onchange = (e) => {
-  if (e.target.id === "deskfilter") {
-    deskFilter = e.target.value;
-    root.querySelector("#deskrows").innerHTML = deskRows();
-    createIcons({ icons });
-    return;
-  }
   let t = e.target;
   if (t.form?.id === "filters") {
     filters = Object.fromEntries(new FormData(t.form));
@@ -627,15 +526,7 @@ root.onchange = (e) => {
   } else if (t.type === "checkbox" && !t.form) act("compare:" + t.value);
 };
 root.oninput = (e) => {
-  if (e.target.id === "deskquery") {
-    deskQuery = e.target.value;
-    root.querySelector("#deskrows").innerHTML = deskRows();
-    createIcons({ icons });
-    return;
-  }
   let t = e.target;
-  if (t.form?.id === "editor")
-    draft[t.name] = t.type === "checkbox" ? t.checked : t.value;
   if (t.dataset.progress) {
     state.saved[t.dataset.progress] = +t.value;
     t.previousElementSibling.value = t.value + "%";
@@ -655,7 +546,7 @@ root.onsubmit = (e) => {
   if (e.target.id !== "search") return;
   q = e.target.querySelector("input").value;
   flash = true;
-  if (["home", "draft"].includes(route())) {
+  if (["home"].includes(route())) {
     filters = {};
     location.hash = "explore";
   } else render();
@@ -666,15 +557,6 @@ window.onhashchange = () => {
   else scrollTo(0, 0);
 };
 render();
-
-reload(false);
-setInterval(() => {
-  if (
-    !document.hidden &&
-    ["home", "explore", "fresh", "certificates", "providers"].includes(route())
-  )
-    reload(false);
-}, 30000);
 
 function toggleInfo(btn, open) {
   btn.setAttribute("aria-expanded", String(open));
