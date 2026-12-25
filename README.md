@@ -84,3 +84,7 @@ Use [the discovery guide](discovery/README.md) for this branch. It supersedes th
 The mobile reference supplies the fictional examples and 7:15 AM time in the owner simulation. Run now, pause/resume, reset, status filters and review decisions affect only in-memory demo data. The real review desk remains key-protected under #discovery. The proposed 6 AM IST production schedule is unchanged and disabled. The development tools below the simulation retain the browser-local visual editor and visibility controls.
 
 Search by typing in the hero or combining the landing Discovery Lab filters. The suggestions are keyboard accessible. Hover to know more expands the course summary on pointer entry. On a touchscreen tap the label or non-interactive card area to expand and tap again to close. Links, saving and comparison have their own actions. Run node search-check.mjs with the local review server for touch and desktop checks.
+
+### Discovery Lab design review
+
+Open `/#lab` for the responsive neon circuit. Topic, level and certificate filter the existing catalogue locally. The AI chip visualizes the filter flow. Pause lights or use reduced motion to stop the pulses. Run `node lab-check.mjs` with the preview running to check the interaction.

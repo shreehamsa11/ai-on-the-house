@@ -1,3 +1,4 @@
+import { circuit, showMatches } from "./circuit";
 const labState = { term: "", topic: "", level: "", cert: "" };
 import { studio, setupStudio } from "./studio";
 import { panel, when } from "./discovery-ui";
@@ -174,7 +175,8 @@ const by = (id) =>
   (Object.hasOwn(state.saved, id) || state.compare.includes(id)
     ? { id: "archived", inactive: true, title: "Archived course" }
     : null);
-const route = () => location.hash.slice(1) || "home";
+const route = () =>
+  location.hash === "#lab" ? "home" : location.hash.slice(1) || "home";
 const link = (r, l, cls = "") =>
   `<a class="${cls} ${r === route() ? "active" : ""}" href="#${r}">${l}</a>`;
 const button = (a, l, cls = "") =>
@@ -190,7 +192,7 @@ function actions(c) {
 function card(c) {
   if (c.inactive)
     return "<article><h3>Course unavailable</h3>Saved progress retained.</article>";
-  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c) % 5]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</small></div><h3>${link(c.id, c.title)}</h3>${c.format ? c.format + " · " : ""}${c.topic} · ${c.level==="Not specified"?"Level unlisted":c.level} · ${c.duration==="Not specified"?"Duration unlisted":c.duration}<p>${I("award")} ${c.cert}<br><small>Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</small></p><div class="more"><button type="button" aria-expanded="false" data-more>Hover to know more <span>＋</span></button><div class="summary"><div><p>${esc(c.summary)}</p>${link(c.id, "Course details →")}</div></div></div>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
+  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c) % 5]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</small></div><h3>${link(c.id, c.title)}</h3>${c.format ? c.format + " · " : ""}${c.topic} · ${c.level === "Not specified" ? "Level unlisted" : c.level} · ${c.duration === "Not specified" ? "Duration unlisted" : c.duration}<p>${I("award")} ${c.cert}<br><small>Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</small></p><div class="more"><button type="button" aria-expanded="false" data-more>Hover to know more <span>＋</span></button><div class="summary"><div><p>${esc(c.summary)}</p>${link(c.id, "Course details →")}</div></div></div>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
 }
 const grid = (list) =>
   list.length
@@ -314,7 +316,7 @@ function explore(r) {
 }
 function detail(c) {
   if (c.inactive) return "Course unavailable. Saved progress retained.";
-  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level==="Not specified"?"Level unlisted":c.level} · ${c.duration==="Not specified"?"Duration unlisted":c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
+  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level === "Not specified" ? "Level unlisted" : c.level} · ${c.duration === "Not specified" ? "Duration unlisted" : c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
 }
 function compare() {
   return `<h2>Compare courses</h2>Pick up to four courses.<div class="options">${visible()
@@ -660,7 +662,8 @@ root.onsubmit = (e) => {
 };
 window.onhashchange = () => {
   render();
-  scrollTo(0, 0);
+  if (location.hash === "#lab") root.querySelector("#lab").scrollIntoView();
+  else scrollTo(0, 0);
 };
 render();
 
@@ -715,7 +718,9 @@ function lab() {
   return `<section class="wrap lab"><div class="quick"><h3>Quick start ✦</h3>${["Beginner courses", "Free certificates", "Prompt writing"].map((t) => `<button data-quick="${t}">${t} →</button>`).join("")}</div>
  <div class="labhead"><form id="labform"><input type="search" name="term" aria-label="Search courses, topics or providers" value="${esc(labState.term)}" placeholder="Search courses, topics or providers"><button class="rust">Search</button></form>
  <div class="totals"><span>${allItems.filter((c) => c.category).length} courses</span><span>${allItems.filter((c) => c.freeCertificate).length} free certificates</span><span>${new Set(allItems.map((c) => c.provider)).size} providers</span></div></div>
- <section class="chalk"><h3>Discovery Lab</h3><small>Catalogue search</small><p>Combine filters to find your next course.</p>
+ <section class="circuit" id="lab" aria-labelledby="labtitle"><div class="boardtitle"><h3 id="labtitle">Discovery Lab</h3></div>
+ <div class="channels">
+ <div class="inputs"><h4>Your interests</h4>
  ${[
    ["topic", "All topics", [...new Set(allItems.map((c) => c.topic))]],
    ["level", "All levels", [...new Set(allItems.map((c) => c.level))]],
@@ -727,11 +732,17 @@ function lab() {
  ]
    .map(
      ([k, label, choices]) =>
-       `<select name="${k}" aria-label="${label}"><option value="">${label}</option>${choices.map((v) => `<option ${labState[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select>`,
+       `<label><span>${{ topic: "Topic", level: "Level", cert: "Certificate" }[k]}</span><select name="${k}" aria-label="${label}"><option value="">${label}</option>${choices.map((v) => `<option ${labState[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`,
    )
    .join("")}
- <div class="row split"><strong id="labcount" role="status"></strong><button id="labreset">Reset ↺</button></div></section>
- <section class="lablist"><div class="row split"><h2>Explore courses</h2>${link("compare", "Compare (" + state.compare.length + ") →")}</div><div id="labcards"></div></section></section>`;
+</div>${circuit()}
+ <div class="outputs"><h4>Your results</h4><div role="status" aria-live="polite" aria-atomic="true">
+ <strong id="labcount"></strong>
+ <div><small>Providers</small><span id="providers"></span></div>
+ <div><small>Credential type</small><span id="credentials"></span></div></div>
+ </div></div>
+ <div class="controls"><button id="labreset">Reset filters ↺</button><button id="motion" aria-pressed="false">Pause lights</button><button id="viewMatches">View all matches ${I("arrow-right")}</button></div></section>
+ <section class="lablist"><div class="row split"><h2>Explore courses</h2>${link("compare", "Compare (" + state.compare.length + ") →")}</div><div id="labcards" tabindex="-1"></div></section></section>`;
 }
 function updateLab() {
   const { term, topic, level, cert } = labState;
@@ -750,8 +761,7 @@ function updateLab() {
               ? c.freeCertificate
               : c.category === "C"),
         );
-  root.querySelector("#labcount").textContent =
-    list.length + " matching " + (list.length === 1 ? "result" : "results");
+  showMatches(root.querySelector("#lab"), list);
   root.querySelector("#labcards").innerHTML = list.length
     ? grid(list)
     : "<p>No matches yet. Try another topic or reset the filters.</p>";
@@ -760,6 +770,26 @@ function updateLab() {
 function setupLab() {
   const area = root.querySelector(".lab");
   if (!area) return;
+  const board = area.querySelector("#lab");
+  const motion = board.querySelector("#motion");
+  function lights(paused) {
+    board.classList.toggle("paused", paused);
+    motion.textContent = paused ? "Resume lights" : "Pause lights";
+    motion.setAttribute("aria-pressed", String(paused));
+  }
+  lights(sessionStorage.labPaused === "true");
+  motion.onclick = () => {
+    const paused = !board.classList.contains("paused");
+    sessionStorage.labPaused = String(paused);
+    lights(paused);
+  };
+  board.querySelector("#viewMatches").onclick = () => {
+    const cards = area.querySelector("#labcards");
+    cards.focus({ preventScroll: true });
+    cards.scrollIntoView({ block: "start" });
+  };
+  if (location.hash === "#lab" && !window.scrollY)
+    requestAnimationFrame(() => board.scrollIntoView({ block: "start" }));
   area.oninput = (e) => {
     if (e.target.name) {
       labState[e.target.name] = e.target.value;
@@ -778,8 +808,7 @@ function setupLab() {
     for (const el of area.querySelectorAll("[name]"))
       el.value = labState[el.name];
     updateLab();
-    if (shortcut)
-      area.querySelector(".chalk").scrollIntoView({ block: "nearest" });
+    if (shortcut) board.scrollIntoView({ block: "start" });
   };
   updateLab();
 }
