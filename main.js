@@ -1,3 +1,5 @@
+const labState = { term: "", topic: "", level: "", cert: "" };
+import { studio, setupStudio } from "./studio";
 import { panel, when } from "./discovery-ui";
 import snapshot from "./discovery/public.json";
 let feed = snapshot,
@@ -188,7 +190,7 @@ function actions(c) {
 function card(c) {
   if (c.inactive)
     return "<article><h3>Course unavailable</h3>Saved progress retained.</article>";
-  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c) % 5]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</small></div><h3>${link(c.id, c.title)}</h3>${c.format ? c.format + " · " : ""}${c.topic} · ${c.level} · ${c.duration}<p>${I("award")} ${c.cert}<br><small>Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</small></p>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
+  return `<article style="--paper:var(--${["blue", "yellow", "lilac", "sage", "peach"][all.indexOf(c) % 5]})"><div class="row"><strong>${I(c.icon)} ${c.provider}</strong><small>${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</small></div><h3>${link(c.id, c.title)}</h3>${c.format ? c.format + " · " : ""}${c.topic} · ${c.level==="Not specified"?"Level unlisted":c.level} · ${c.duration==="Not specified"?"Duration unlisted":c.duration}<p>${I("award")} ${c.cert}<br><small>Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</small></p><div class="more"><button type="button" aria-expanded="false" data-more>Hover to know more <span>＋</span></button><div class="summary"><div><p>${esc(c.summary)}</p>${link(c.id, "Course details →")}</div></div></div>${route() === "learning" ? progress(c) : ""}${actions(c)}${official(c)}</article>`;
 }
 const grid = (list) =>
   list.length
@@ -204,13 +206,13 @@ function home(d) {
         Number(a.id === "hf-deep-rl-course"),
     );
   return `<section class="hero wrap"><div class="intro"><span class="tape">${I("sparkles")} AI skills. Zero bills.</span><h1>${esc(d.headline)}<br><em>${esc(d.second)}</em></h1><p>Meet Scout, your friendly little robot on a mission to find the internet’s best free AI courses.</p>${search()}<div class="row ctas">${link("explore", esc(d.cta) + " " + I("arrow-right"), "btn primary")}${link("certificates", I("award") + " Show me free certificates", "btn")}</div></div>${scene}</section>
-${d.show ? `<section class="shelf"><div class="wrap"><div class="row split"><h2>${I("sparkles")} Scout’s picks</h2>${link("explore", "View all courses " + I("arrow-right"))}</div>${grid(list.slice(0, 3))}</div></section>` : ""}
+${lab()}${d.show ? `<details class="wrap picks"><summary>Scout’s picks</summary>${grid(list.slice(0, 3))}</details>` : ""}
 ${stats()}<section class="wrap page"><h2>The internet’s free AI classroom</h2><p>${list.length} learning options · ${list.filter((c) => c.freeCertificate).length} with free certificates · ${new Set(list.map((c) => c.provider)).size} providers · Verified course catalogue</p><div class="row">${[...new Set(list.map((c) => c.topic))].map((t) => button("topic:" + t, t, "btn")).join("")}</div><h3>How it works</h3><p>Explore the catalogue, compare up to four courses and save a shortlist. Enrol with the provider, then track your progress here.</p>${link("roadmaps", "See learning roadmaps →", "btn")}<details><summary>Are certificates really free?</summary>Only the Free certificates page lists exclusively verified free credentials. Completion requirements apply. Paid upgrades are optional.</details><details><summary>Where does Scout search?</summary>Scout searches stored records in this preview. Provider terms may change.</details></section>`;
 }
 function select(key, label, values) {
   return `<label>${label}<select name="${key}">${values.map((v) => `<option ${filters[key] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
 }
-function results() {
+function matches(q, filters) {
   let words = q
     .toLowerCase()
     .replace(/under (five|\d+) (hours?|weeks?)/g, "")
@@ -284,6 +286,10 @@ function results() {
     list.sort((a, b) => (a.weeks || 99) - (b.weeks || 99));
   if (filters.sort === "Title")
     list.sort((a, b) => a.title.localeCompare(b.title));
+  return list;
+}
+function results() {
+  const list = matches(q, filters);
   return `<p role="status">${list.length} results in the preview catalogue · ${list.filter((c) => c.freeCertificate).length} with free certificates</p>${grid(list)}`;
 }
 function explore(r) {
@@ -308,7 +314,7 @@ function explore(r) {
 }
 function detail(c) {
   if (c.inactive) return "Course unavailable. Saved progress retained.";
-  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level} · ${c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
+  return `<div class="detail">${link("explore", "← Explore courses")}<h2>${c.title}</h2><strong>${c.provider} · ${c.format ? c.format + " · " : ""}${c.topic} · ${c.level==="Not specified"?"Level unlisted":c.level} · ${c.duration==="Not specified"?"Duration unlisted":c.duration}</strong><p>${c.summary}</p><h3>Free-o-Meter · ${c.freeCertificate ? "100% Free" : c.category ? "Free to learn" : "Free reading"}</h3>${c.cert}. ${c.condition}<p><a href="${c.evidence}" target="_blank">${c.freeCertificate ? "Certificate evidence" : "Learning material"} ↗</a> · Checked ${c.checked ? when(c.checked) : "24 Dec 2026"}</p>${c.proof ? `<details><summary>Verification evidence</summary>${esc(c.proof.join(" / "))}<p>First indexed · ${when(c.first)}</p></details>` : ""}<p>English · Difficulty is an editorial guide. Geographic eligibility and enrolment deadlines are unverified.</p>${actions(c)}${official(c)}</div>`;
 }
 function compare() {
   return `<h2>Compare courses</h2>Pick up to four courses.<div class="options">${visible()
@@ -350,8 +356,140 @@ function learning() {
 }
 const completed = () =>
   Object.values(state.saved).filter((v) => v === 100).length;
+let deskQuery = "",
+  deskFilter = "All";
+function deskRows() {
+  const items = all.filter(
+    (c) =>
+      !c.inactive &&
+      deskQuery
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .every((w) =>
+          [c.title, c.topic, c.provider, c.cert, c.level]
+            .join(" ")
+            .toLowerCase()
+            .includes(w),
+        ) &&
+      {
+        All: true,
+        Hidden: state.hidden.includes(c.id),
+        Visible: !state.hidden.includes(c.id),
+        Reading: !!c.format,
+        Certificates: c.freeCertificate,
+      }[deskFilter],
+  );
+  return `<div class="row split"><small role="status">${items.length} matching items</small><small>Visibility on this browser</small></div>${items.map((c) => `<div class="deskrow"><span>${I(c.icon)}</span><div>${link(c.id, c.title)}<small>${c.provider} · ${c.topic}</small></div><small>${c.cert}</small>${button("hide:" + c.id, state.hidden.includes(c.id) ? "Show" : "Hide", "btn")}</div>`).join("") || "<p>No matches. Try a different provider or topic.</p>"}`;
+}
 function owner() {
-  return `<h2>Owner dashboard</h2>${link("discovery", "Discovery desk →", "btn primary")}<p>Local demo · No authentication or live jobs. Changes affect this browser only.</p><div class="row">${link("editor", I("settings") + " Visual editor", "btn primary")}${state.previous ? button("undo", "Restore previous design", "btn") : ""}</div><h3>${visible().length} visible courses · ${new Set(all.map((c) => c.provider)).size} sources</h3>${all.map((c) => `<div class="row split line">${link(c.id, c.title)}${button("hide:" + c.id, state.hidden.includes(c.id) ? "Show" : "Hide", "btn")}</div>`).join("")}<h3>Source review</h3>${[...new Set(all.map((c) => c.provider))].join(", ")} · See Discovery desk for scan history. Daily automation awaits approval.</p>`;
+  return (
+    studio() +
+    `<div class="desk"><h3>Development tools</h3><p>These controls are separate from the simulation.</p><div class="row">${link("discovery", "Private discovery desk →", "btn primary")}${link("editor", "Visual editor", "btn")}</div>
+ <section class="deskbox"><div class="row split"><h3>Catalogue</h3>${state.previous ? button("undo", "Restore previous design", "btn") : ""}</div>
+ <div class="row desktools"><div class="lookup">${I("search")}<input type="search" id="deskquery" aria-label="Search owner catalogue" value="${esc(deskQuery)}" placeholder="Search titles, providers or topics"></div>
+ <select id="deskfilter" aria-label="Filter catalogue">${["All", "Visible", "Hidden", "Certificates", "Reading"].map((k) => `<option ${k === deskFilter ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+ <div id="deskrows">${deskRows()}</div></section>
+ <p>Visibility and design changes stay in this browser. Unlock the private discovery desk for reports, source controls and verification records.</p></div>`
+  );
+}
+function attachSearch() {
+  const input = root.querySelector(".hero #search input");
+  if (!input) return;
+  const form = input.form;
+  const box = document.createElement("div");
+  box.className = "suggestions";
+  box.id = "suggestions";
+  box.hidden = true;
+  box.setAttribute("role", "listbox");
+  box.setAttribute("aria-label", "Catalogue suggestions");
+  form.append(box);
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-controls", box.id);
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+  input.autocomplete = "off";
+  let active = -1;
+  function close() {
+    box.hidden = true;
+    active = -1;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  function show() {
+    close();
+    const term = input.value.trim();
+    const items = term ? matches(term, {}) : [];
+    const suggestions = term
+      ? items.slice(0, 4).map((c) => [c.title, c.provider, c.id])
+      : ["Prompt writing", "Python", "Free certificates"].map((t) => [
+          t,
+          "Try this search",
+          "",
+        ]);
+    if (term && items.length)
+      suggestions.push([
+        "See all " + items.length + " results",
+        "Search catalogue",
+        "",
+      ]);
+    box.innerHTML =
+      suggestions
+        .map(
+          ([title, subtitle, id], i) =>
+            `<div role="option" aria-selected="false" id="idea${i}" data-result="${id}"><span>${esc(title)}</span><small>${esc(subtitle)}</small></div>`,
+        )
+        .join("") ||
+      '<div role="presentation">No matches yet. Try “Python” or “agents”.</div>';
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function choose(opt) {
+    if (!opt) return;
+    close();
+    if (opt.dataset.result) {
+      location.hash = opt.dataset.result;
+      return;
+    }
+    if (!input.value.trim()) input.value = opt.firstElementChild.textContent;
+    form.requestSubmit();
+  }
+  input.oninput = show;
+  input.onfocus = show;
+  input.onclick = show;
+  box.onmousedown = (e) => e.preventDefault();
+  box.onclick = (e) => choose(e.target.closest("[role=option]"));
+  form.onfocusout = (e) => {
+    if (!form.contains(e.relatedTarget)) close();
+  };
+  input.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "Enter" && active >= 0) {
+      e.preventDefault();
+      choose(box.children[active]);
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    if (box.hidden) show();
+    const opts = box.querySelectorAll("[role=option]");
+    if (!opts.length) return;
+    active =
+      e.key === "ArrowDown"
+        ? (active + 1) % opts.length
+        : active <= 0
+          ? opts.length - 1
+          : active - 1;
+    opts.forEach((el, i) =>
+      el.setAttribute("aria-selected", String(i === active)),
+    );
+    input.setAttribute("aria-activedescendant", opts[active].id);
+    opts[active].scrollIntoView({ block: "nearest" });
+  };
 }
 function editor() {
   draft ??= { ...state.design };
@@ -373,7 +511,9 @@ function render() {
     if (String(defaults[k]).startsWith("#") || k === "font")
       document.body.style.setProperty("--" + k, d[k]);
   document.body.className = (d.motion ? "" : "still ") + (flash ? "found" : "");
-  root.innerHTML = `${r === "draft" ? `<aside>Draft only ${link("editor", "Keep editing", "btn")} ${button("apply", "Apply locally", "btn")}</aside>` : ""}${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home", "draft"].includes(r) ? home(d) : `<section class="wrap page">${r === "discovery" ? panel(reload) : r === "fresh" ? discoveries() : r === "providers" ? providers() : by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "owner" ? owner() : r === "editor" ? editor() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>Prompt writing &amp; engineering</h3><p>Start with how language models work, write your first prompt, then test and review the results.</p>${grid(promptPath.map(by).filter((c) => visible().includes(c)))}<h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Preview only ${link("owner", I("settings") + " Owner demo")}</footer><div role="status" id="toast"></div>`;
+  document.body.classList.toggle("ownerView", r === "owner");
+  root.innerHTML = `${r === "draft" ? `<aside>Draft only ${link("editor", "Keep editing", "btn")} ${button("apply", "Apply locally", "btn")}</aside>` : ""}${d.banner ? `<aside>${esc(d.banner)}</aside>` : ""}<header class="wrap">${link("home", '<svg viewBox="0 0 32 32"><path style="fill:var(--peach);transform:none" d="M3 13L16 2L29 13V27Q29 30 26 30H6Q3 30 3 27Z" stroke="currentColor"/><path style="fill:var(--ink)" d="M16 24C3 15 13 10 16 15C19 10 29 15 16 24"/></svg>' + "AI on the House", "brand")}<nav>${link("home", "Home")}${link("explore", "Explore courses")}${link("certificates", "Free certificates")}${link("roadmaps", "Roadmaps")}${link("compare", "Compare" + (state.compare.length ? " (" + state.compare.length + ")" : ""))}</nav>${link("learning", I("book-open") + " My learning", "btn learn")}<button id="menu" aria-label="Toggle menu" data-act="menu">${I("menu")}</button></header><main>${["home", "draft"].includes(r) ? home(d) : `<section class="wrap page">${r === "discovery" ? panel(reload) : r === "fresh" ? discoveries() : r === "providers" ? providers() : by(r) ? detail(by(r)) : r === "learning" ? learning() : r === "compare" ? compare() : r === "owner" ? owner() : r === "editor" ? editor() : r === "roadmaps" ? `<h2>Learning roadmaps</h2><h3>Prompt writing &amp; engineering</h3><p>Start with how language models work, write your first prompt, then test and review the results.</p>${grid(promptPath.map(by).filter((c) => visible().includes(c)))}<h3>From Python to AI agents</h3>${grid(["python", "ai", "agents"].map(by).filter((c) => visible().includes(c)))}<h3>Data foundations</h3>${grid(visible().filter((c) => c.topic === "Data Science"))}` : explore(r)}</section>`}</main><footer class="wrap row split">AI on the House · Preview only ${link("owner", I("settings") + " Owner dashboard")}</footer><div role="status" id="toast"></div>`;
+  setupStudio(root);
   createIcons({ icons });
   const note = document.querySelector(".mini .note");
   if (note)
@@ -382,6 +522,8 @@ function render() {
       : "Try again?";
   globe();
   startTips();
+  attachSearch();
+  setupLab();
   flash = false;
 }
 let timer;
@@ -442,12 +584,18 @@ function act(a) {
     );
 }
 root.onclick = (e) => {
+  const trigger = e.target.closest("[data-more]");
+  if (trigger) {
+    toggleInfo(trigger, trigger.getAttribute("aria-expanded") !== "true");
+    return;
+  }
+
   let b = e.target.closest("[data-act]");
   if (b) {
     e.preventDefault();
     act(b.dataset.act);
   } else if (e.target.closest("a")) {
-    document.querySelector("nav").classList.remove("open");
+    document.querySelector("nav")?.classList.remove("open");
     if (
       ["#home", "#certificates", "#explore", "#reading"].includes(
         e.target.closest("a").hash,
@@ -463,6 +611,12 @@ root.onclick = (e) => {
   }
 };
 root.onchange = (e) => {
+  if (e.target.id === "deskfilter") {
+    deskFilter = e.target.value;
+    root.querySelector("#deskrows").innerHTML = deskRows();
+    createIcons({ icons });
+    return;
+  }
   let t = e.target;
   if (t.form?.id === "filters") {
     filters = Object.fromEntries(new FormData(t.form));
@@ -471,6 +625,12 @@ root.onchange = (e) => {
   } else if (t.type === "checkbox" && !t.form) act("compare:" + t.value);
 };
 root.oninput = (e) => {
+  if (e.target.id === "deskquery") {
+    deskQuery = e.target.value;
+    root.querySelector("#deskrows").innerHTML = deskRows();
+    createIcons({ icons });
+    return;
+  }
   let t = e.target;
   if (t.form?.id === "editor")
     draft[t.name] = t.type === "checkbox" ? t.checked : t.value;
@@ -482,6 +642,13 @@ root.oninput = (e) => {
   }
 };
 root.onsubmit = (e) => {
+  if (e.target.id === "labform") {
+    e.preventDefault();
+    updateLab();
+    root.querySelector("#labcards").scrollIntoView({ block: "start" });
+    return;
+  }
+
   e.preventDefault();
   if (e.target.id !== "search") return;
   q = e.target.querySelector("input").value;
@@ -497,7 +664,7 @@ window.onhashchange = () => {
 };
 render();
 
-reload();
+reload(false);
 setInterval(() => {
   if (
     !document.hidden &&
@@ -505,3 +672,114 @@ setInterval(() => {
   )
     reload(false);
 }, 30000);
+
+function toggleInfo(btn, open) {
+  btn.setAttribute("aria-expanded", String(open));
+  btn.querySelector("span").textContent = open ? "−" : "＋";
+  btn.closest("article").classList.toggle("reveal", open);
+}
+function hoverCard(target, open) {
+  const btn = target.closest("article")?.querySelector("[data-more]");
+  if (btn) toggleInfo(btn, open);
+}
+root.addEventListener("pointerover", (e) => {
+  const card = e.target.closest("article");
+  if (card && e.pointerType === "mouse" && !card.contains(e.relatedTarget))
+    hoverCard(card, true);
+});
+root.addEventListener("pointerout", (e) => {
+  const card = e.target.closest("article");
+  if (card && e.pointerType === "mouse" && !card.contains(e.relatedTarget))
+    hoverCard(card, false);
+});
+root.addEventListener("click", (e) => {
+  if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
+  const card = e.target.closest("article");
+  for (const el of root.querySelectorAll("article.reveal"))
+    if (el !== card) hoverCard(el, false);
+  if (card && !e.target.closest("a,button,input,label"))
+    hoverCard(card, !card.classList.contains("reveal"));
+});
+root.addEventListener("focusin", (e) => {
+  if (e.target.matches("article h3 a:focus-visible")) hoverCard(e.target, true);
+});
+root.addEventListener("focusout", (e) => {
+  const card = e.target.closest("article");
+  if (card && !card.contains(e.relatedTarget)) hoverCard(card, false);
+});
+root.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") hoverCard(e.target, false);
+});
+function lab() {
+  const allItems = visible();
+  return `<section class="wrap lab"><div class="quick"><h3>Quick start ✦</h3>${["Beginner courses", "Free certificates", "Prompt writing"].map((t) => `<button data-quick="${t}">${t} →</button>`).join("")}</div>
+ <div class="labhead"><form id="labform"><input type="search" name="term" aria-label="Search courses, topics or providers" value="${esc(labState.term)}" placeholder="Search courses, topics or providers"><button class="rust">Search</button></form>
+ <div class="totals"><span>${allItems.filter((c) => c.category).length} courses</span><span>${allItems.filter((c) => c.freeCertificate).length} free certificates</span><span>${new Set(allItems.map((c) => c.provider)).size} providers</span></div></div>
+ <section class="chalk"><h3>Discovery Lab</h3><small>Catalogue search</small><p>Combine filters to find your next course.</p>
+ ${[
+   ["topic", "All topics", [...new Set(allItems.map((c) => c.topic))]],
+   ["level", "All levels", [...new Set(allItems.map((c) => c.level))]],
+   [
+     "cert",
+     "All credentials",
+     ["Free certificate", "No certificate", "Reading resources"],
+   ],
+ ]
+   .map(
+     ([k, label, choices]) =>
+       `<select name="${k}" aria-label="${label}"><option value="">${label}</option>${choices.map((v) => `<option ${labState[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select>`,
+   )
+   .join("")}
+ <div class="row split"><strong id="labcount" role="status"></strong><button id="labreset">Reset ↺</button></div></section>
+ <section class="lablist"><div class="row split"><h2>Explore courses</h2>${link("compare", "Compare (" + state.compare.length + ") →")}</div><div id="labcards"></div></section></section>`;
+}
+function updateLab() {
+  const { term, topic, level, cert } = labState;
+  const items = matches(term, {
+    topic,
+    level,
+    provider: cert === "Reading resources" ? "All" : "",
+  });
+  const list =
+    cert === "Reading resources"
+      ? matches(term || "AI", { topic, level }).filter((c) => c.format)
+      : items.filter(
+          (c) =>
+            !cert ||
+            (cert === "Free certificate"
+              ? c.freeCertificate
+              : c.category === "C"),
+        );
+  root.querySelector("#labcount").textContent =
+    list.length + " matching " + (list.length === 1 ? "result" : "results");
+  root.querySelector("#labcards").innerHTML = list.length
+    ? grid(list)
+    : "<p>No matches yet. Try another topic or reset the filters.</p>";
+  createIcons({ icons });
+}
+function setupLab() {
+  const area = root.querySelector(".lab");
+  if (!area) return;
+  area.oninput = (e) => {
+    if (e.target.name) {
+      labState[e.target.name] = e.target.value;
+      updateLab();
+    }
+  };
+  area.onclick = (e) => {
+    const shortcut = e.target.closest("[data-quick]")?.dataset.quick;
+    if (!shortcut && e.target.id !== "labreset") return;
+    Object.assign(labState, {
+      term: shortcut === "Prompt writing" ? shortcut : "",
+      topic: "",
+      level: shortcut === "Beginner courses" ? "Beginner" : "",
+      cert: shortcut === "Free certificates" ? "Free certificate" : "",
+    });
+    for (const el of area.querySelectorAll("[name]"))
+      el.value = labState[el.name];
+    updateLab();
+    if (shortcut)
+      area.querySelector(".chalk").scrollIntoView({ block: "nearest" });
+  };
+  updateLab();
+}

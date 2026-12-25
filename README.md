@@ -78,3 +78,9 @@ The catalogue now includes four Microsoft Generative AI for Beginners lessons, a
 ## Design review 06 • automated discovery
 
 Use [the discovery guide](discovery/README.md) for this branch. It supersedes the static catalogue setup above. The review includes a database-backed catalogue, a separate reading collection and a private Discovery desk. The production schedule is disabled. No changes to the default branch or hosted Sites release are implied.
+
+## Design review 07 • Owner simulation and Discovery Lab
+
+The mobile reference supplies the fictional examples and 7:15 AM time in the owner simulation. Run now, pause/resume, reset, status filters and review decisions affect only in-memory demo data. The real review desk remains key-protected under #discovery. The proposed 6 AM IST production schedule is unchanged and disabled. The development tools below the simulation retain the browser-local visual editor and visibility controls.
+
+Search by typing in the hero or combining the landing Discovery Lab filters. The suggestions are keyboard accessible. Hover to know more expands the course summary on pointer entry. On a touchscreen tap the label or non-interactive card area to expand and tap again to close. Links, saving and comparison have their own actions. Run node search-check.mjs with the local review server for touch and desktop checks.
